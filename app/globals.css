@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 215 91% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 91% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 91% 8%;
+    --primary: 228 60% 37%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 76% 55%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 210 40% 97%;
+    --muted-foreground: 215 20% 45%;
+    --accent: 199 89% 48%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 228 60% 37%;
+    --radius: 0.5rem;
+
+    /* Brand colors */
+    --brand-primary: #243B93;
+    --brand-secondary: #E53935;
+    --brand-accent: #0EA5E9;
+    --brand-bg: #F8FAFC;
+    --brand-dark: #0F172A;
+    --brand-muted: #64748B;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-[#F8FAFC] text-[#0F172A];
+    overflow-x: hidden;
+  }
+}
+
+/* Font utilities */
+.font-montserrat {
+  font-family: var(--font-montserrat), sans-serif;
+}
+
+.font-inter {
+  font-family: var(--font-inter), sans-serif;
+}
+
+/* Smooth scrolling offset for sticky header */
+html {
+  scroll-padding-top: 70px;
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F8FAFC;
+}
+::-webkit-scrollbar-thumb {
+  background: #243B93;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1a2d7a;
+}
+
+/* Section base padding */
+.section-padding {
+  @apply py-20 px-4 sm:px-6 lg:px-8;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #243B93 0%, #0EA5E9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Brand primary button */
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#243B93] text-white font-montserrat font-medium text-sm rounded-lg transition-all duration-200 hover:bg-[#1a2d7a] hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0;
+}
+
+/* Brand secondary button */
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#E53935] text-white font-montserrat font-medium text-sm rounded-lg transition-all duration-200 hover:bg-[#c62828] hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0;
+}
+
+/* Brand outline button */
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 border-2 border-[#243B93] text-[#243B93] font-montserrat font-medium text-sm rounded-lg transition-all duration-200 hover:bg-[#243B93] hover:text-white hover:-translate-y-0.5 active:translate-y-0;
+}
+
+/* Card hover effect */
+.card-hover {
+  @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+}
