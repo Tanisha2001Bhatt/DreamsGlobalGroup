@@ -107,3 +107,16 @@ html {
 .card-hover {
   @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
 }
+
+/* Hide Netlify Drawer & Feedback Badge */
+#netlify-modal-root,
+.netlify-drawer,
+[data-netlify-drawer],
+[id^="netlify-"],
+iframe[title*="Netlify"],
+iframe[src*="netlify"] {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
