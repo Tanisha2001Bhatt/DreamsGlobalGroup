@@ -9,8 +9,8 @@ export default function CallToAction() {
   const inView = useInView(ref, { once: true, margin: '-100px' });
 
   return (
-    <section className="py-14 sm:py-20 bg-white" ref={ref}>
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-10 sm:py-14 bg-white" ref={ref}>
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -63,7 +63,7 @@ export default function CallToAction() {
                 href="#contact"
                 className="inline-flex items-center gap-2 px-8 py-4 bg-[#E53935] text-white font-montserrat font-bold text-sm rounded-xl hover:bg-[#c62828] transition-all duration-200 hover:shadow-xl hover:-translate-y-0.5"
               >
-                Request Manpower
+                Discuss Your Requirements
                 <ArrowRight size={16} />
               </a>
               <a

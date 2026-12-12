@@ -18,7 +18,7 @@ export default function Loading() {
         </h2>
 
         <div className="font-inter italic text-xs font-bold text-[#38BDF8] tracking-widest uppercase mb-8">
-          Follow Our Dreams
+          Follow your Dreams
         </div>
 
         <div className="w-[180px] h-1 bg-white/10 rounded-full overflow-hidden relative">

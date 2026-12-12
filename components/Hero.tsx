@@ -6,8 +6,8 @@ import { ArrowRight, Users, Building2, Globe, Calendar } from 'lucide-react';
 const stats = [
   { value: '10,000+', label: 'Successful Placements', icon: Users },
   { value: 'Since 2018', label: 'Serving Employers from the UAE', icon: Calendar },
-  { value: '6', label: 'Primary Sourcing Countries', icon: Globe },
-  { value: '3', label: 'UAE Business Operations', icon: Building2 },
+  { value: '7', label: 'International Sourcing Markets', icon: Globe },
+  { value: '25', label: 'Industry Sectors Served', icon: Building2 },
 ];
 
 export default function Hero() {
@@ -28,7 +28,7 @@ export default function Hero() {
 
       {/* Main content */}
       <div className="relative z-10 flex-1 flex items-center pt-24 pb-4">
-        <div className="max-w-7xl mx-auto w-full px-5 sm:px-8 lg:px-12 pt-6 pb-2">
+        <div className="max-w-[1360px] mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6 pb-2">
           <div className="max-w-3xl">
             
             {/* Eyebrow Badge */}
@@ -52,8 +52,7 @@ export default function Hero() {
               className="font-montserrat font-extrabold text-white leading-[1.1] mb-5 drop-shadow-lg"
               style={{ fontSize: 'clamp(2.3rem, 5vw, 3.8rem)' }}
             >
-              Connecting Employers With the{' '}
-              <span className="text-[#38BDF8]">Workforce</span> They Need
+              Recruitment and <span className="text-[#38BDF8]">HR Support</span> for UAE Employers
             </motion.h1>
 
             {/* Supporting Paragraph - High Contrast */}
@@ -63,7 +62,7 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="text-white font-inter text-base sm:text-lg leading-[1.75] mb-6 max-w-2xl drop-shadow font-medium"
             >
-              Dreams Global Group specialises in overseas and local blue-collar recruitment, bulk manpower requirements and specialised white-collar recruitment. From our UAE operations, we source skilled, semi-skilled, unskilled and professional candidates from India, Nepal, Pakistan, Bangladesh, Ghana and Uganda.
+              Dreams Global Group brings together Dreams Global HR Consultancy and Dreams Global Recruitment Agency. Both provide local and overseas recruitment for blue-collar and white-collar roles, covering professional, skilled, semi-skilled and unskilled personnel, along with HR support services.
             </motion.p>
 
             {/* Action Buttons */}
@@ -77,7 +76,7 @@ export default function Hero() {
                 href="#contact"
                 className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#243B93] text-white font-montserrat font-bold text-sm rounded-xl hover:bg-[#1a2d7a] transition-all duration-200 hover:shadow-xl hover:-translate-y-0.5"
               >
-                Request Manpower
+                Discuss Your Requirements
                 <ArrowRight size={16} />
               </a>
               <a
@@ -85,18 +84,6 @@ export default function Hero() {
                 className="inline-flex items-center gap-2 px-6 py-3.5 bg-white text-[#243B93] font-montserrat font-extrabold text-sm rounded-xl hover:bg-gray-100 transition-all duration-200 hover:shadow-xl hover:-translate-y-0.5"
               >
                 Explore Our Group
-              </a>
-              <a
-                href="#services"
-                className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#E53935] text-white font-montserrat font-bold text-sm rounded-xl hover:bg-[#c62828] transition-all duration-200 hover:shadow-xl hover:-translate-y-0.5"
-              >
-                Recruitment Services
-              </a>
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 px-6 py-3.5 bg-black/40 border border-white/40 text-white font-montserrat font-bold text-sm rounded-xl hover:bg-white/20 hover:border-white transition-all duration-200 backdrop-blur-md"
-              >
-                Contact Us
               </a>
             </motion.div>
 
@@ -107,15 +94,13 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.4 }}
               className="pt-3.5 border-t border-white/25 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-white font-montserrat font-bold tracking-wide drop-shadow"
             >
-              <span>Overseas Recruitment</span>
+              <span>UAE-Based</span>
               <span className="text-[#38BDF8]">•</span>
-              <span>UAE Local Recruitment</span>
+              <span>Local &amp; Overseas Recruitment</span>
               <span className="text-[#38BDF8]">•</span>
-              <span>Bulk Manpower</span>
+              <span>Blue-Collar &amp; White-Collar Roles</span>
               <span className="text-[#38BDF8]">•</span>
-              <span>White-Collar Search</span>
-              <span className="text-[#38BDF8]">•</span>
-              <span>HR Consultancy</span>
+              <span>HR Support Services</span>
             </motion.div>
           </div>
         </div>
@@ -123,7 +108,7 @@ export default function Hero() {
 
       {/* Homepage Statistics Bar */}
       <div className="relative z-10 bg-[#070D1E]/90 backdrop-blur-md border-t border-white/15">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 sm:grid-cols-4">
             {stats.map((stat, i) => (
               <motion.div

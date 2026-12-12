@@ -9,14 +9,14 @@ import {
 const benefits = [
   {
     icon: Users,
-    title: 'Blue-Collar Recruitment Focus',
-    desc: 'Practical understanding of skilled, semi-skilled and unskilled workforce requirements across operational industries.',
+    title: 'Blue-Collar & White-Collar Recruitment',
+    desc: 'Practical understanding of professional, skilled, semi-skilled and unskilled workforce requirements across 25 industry sectors.',
     color: '#243B93',
   },
   {
     icon: Globe2,
-    title: 'Multi-Country Sourcing Network',
-    desc: 'Access to established sourcing markets across South Asia and Africa through country-level recruitment networks.',
+    title: 'Local & Overseas Sourcing Network',
+    desc: 'Sourcing candidates locally in the UAE and internationally across 7 markets: India, Nepal, Pakistan, Bangladesh, Sri Lanka, Uganda and Ghana.',
     color: '#E53935',
   },
   {
@@ -58,7 +58,7 @@ const benefits = [
   {
     icon: Award,
     title: 'Quality Management',
-    desc: 'Dreams Global HR Consultancy (FZE) holds ISO 9001:2015 certification for its quality management system applicable to Providing HR Consultancy.',
+    desc: 'Dreams Global HR Consultancy is ISO 9001:2015 certified for its quality management system.',
     color: '#0EA5E9',
   },
   {
@@ -80,8 +80,8 @@ export default function WhyChooseUs() {
   const inView = useInView(ref, { once: true, margin: '-100px' });
 
   return (
-    <section id="why-choose-us" className="py-14 sm:py-20 bg-white" ref={ref}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="why-choose-us" className="py-10 sm:py-14 bg-white" ref={ref}>
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Top Header */}
         <motion.div

@@ -19,8 +19,8 @@ export default function Leadership() {
   const inView = useInView(ref, { once: true, amount: 0.2 });
 
   return (
-    <section id="leadership" className="py-16 sm:py-24 bg-[#F8FAFC]" ref={ref}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="leadership" className="py-10 sm:py-14 bg-[#F8FAFC]" ref={ref}>
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <motion.div

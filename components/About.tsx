@@ -4,31 +4,20 @@ import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { CheckCircle2, ShieldCheck, Target, Eye, ArrowRight } from 'lucide-react';
 
+import {
+  CORE_VALUES,
+  MISSION_TEXT,
+  VISION_TEXT,
+} from '@/lib/shared-content';
+
 const strengths = [
-  'Blue-collar recruitment for skilled, semi-skilled and unskilled roles',
-  'Overseas sourcing across established South Asian and African recruitment markets',
+  'Local and overseas recruitment for blue-collar and white-collar roles',
+  'Covering professional, skilled, semi-skilled and unskilled personnel',
+  'Sourcing across India, Nepal, Pakistan, Bangladesh, Sri Lanka, Uganda and Ghana',
   'UAE local recruitment for immediately available and locally experienced candidates',
-  'Bulk recruitment and project mobilisation across multiple job categories',
-  'Specialised white-collar search for technical, administrative and managerial appointments',
-  'Direct involvement of senior management in important assignments',
-  'ISO 9001:2015 certified quality management system for HR consultancy',
-];
-
-const missionPoints = [
-  'To connect employers with suitable professional, skilled, semi-skilled and unskilled talent through strong local and international sourcing networks.',
-  'To deliver recruitment services with clarity, responsiveness, accountability and respect for agreed requirements.',
-  'To provide scalable workforce solutions aligned with operational priorities and project schedules.',
-  'To communicate job terms and recruitment requirements transparently to candidates and sourcing partners.',
-  'To build long-term relationships by remaining dependable before, during and after selection.',
-];
-
-const coreValues = [
-  { title: 'Integrity', desc: 'We communicate honestly, honour responsible commitments and uphold professional ethics.' },
-  { title: 'Respect', desc: 'We treat clients, candidates, partners and colleagues with fairness and dignity.' },
-  { title: 'Responsibility', desc: 'We take ownership of our work and understand the effect recruitment decisions have on businesses and families.' },
-  { title: 'Collaboration', desc: 'We work closely with employers and sourcing partners because successful recruitment depends on accurate information and coordinated action.' },
-  { title: 'Excellence', desc: 'We continually improve our methods, communication and quality controls.' },
-  { title: 'Resilience', desc: 'We remain practical, persistent and solution-focused when requirements or market conditions change.' },
+  'Coordinated HR support services including Visa & PRO, payroll and onboarding',
+  'Direct involvement of senior management in key client assignments',
+  'ISO 9001:2015 certified quality management system for Dreams Global HR Consultancy',
 ];
 
 export default function About() {
@@ -40,9 +29,9 @@ export default function About() {
   const coreValuesInView = useInView(coreValuesRef, { once: true, amount: 0.2 });
 
   return (
-    <section id="about" className="py-16 sm:py-24 bg-[#F8FAFC]" ref={ref}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+    <section id="about" className="py-10 sm:py-14 bg-[#F8FAFC]" ref={ref}>
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+
         {/* Top Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -60,7 +49,7 @@ export default function About() {
 
         {/* Story & Strengths Row */}
         <div className="grid lg:grid-cols-2 gap-10 items-stretch mb-16">
-          
+
           {/* Story & Background */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -70,13 +59,13 @@ export default function About() {
           >
             <div className="space-y-4">
               <p className="text-[#0F172A] font-inter text-base sm:text-lg font-semibold leading-relaxed">
-                Dreams Global Group is a UAE-based recruitment and HR services group supporting organisations with reliable access to blue-collar, technical, support and professional talent. Our principal strength lies in overseas and local blue-collar recruitment, including multi-category and large-volume manpower requirements. We also undertake specialised white-collar recruitment and provide HR consultancy services through the relevant Dreams Global business operation.
+                Based in the United Arab Emirates, Dreams Global Group brings together two businesses with a shared approach to recruitment and HR support. Both provide local and overseas recruitment for blue-collar and white-collar roles, covering professional, skilled, semi-skilled and unskilled personnel.
               </p>
               <p className="text-[#64748B] font-inter text-sm sm:text-base leading-relaxed">
-                Our journey began on 18 December 2018 with the establishment of Dreams Global HR Consultancy in Sharjah. The Group subsequently expanded its presence to Abu Dhabi and Dubai, strengthening our ability to support employers with recruitment, search and HR consultancy requirements across the UAE and wider GCC.
+                We take time to understand the role, the workplace and the people involved. We communicate agreed requirements clearly and stay involved through the stages we coordinate—from candidate sourcing and pre-selection to interviews, documentation, deployment and follow-up support.
               </p>
               <p className="text-[#64748B] font-inter text-sm sm:text-base leading-relaxed">
-                We recruit from India, Nepal, Pakistan, Bangladesh, Ghana and Uganda, supported by country-level networks, local recruitment partners, databases, referrals and targeted sourcing campaigns. Our teams understand that successful recruitment requires more than forwarding CVs. It requires clear job information, careful screening, practical timelines, coordinated interviews, accurate documentation and continued communication until joining.
+                We recruit locally in the UAE and internationally from India, Nepal, Pakistan, Bangladesh, Sri Lanka, Uganda and Ghana, supported by country-level networks, local recruitment partners, databases, referrals and targeted sourcing campaigns.
               </p>
             </div>
           </motion.div>
@@ -111,7 +100,7 @@ export default function About() {
 
         {/* Vision & Mission Showcase — Senior Executive Bento Cards */}
         <div className="grid lg:grid-cols-12 gap-8 mb-16 items-stretch">
-          
+
           {/* Our Vision Card (5 Columns) */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -120,7 +109,7 @@ export default function About() {
             className="lg:col-span-5 flex"
           >
             <div className="bg-gradient-to-br from-[#0B1536] via-[#1a2d7a] to-[#243B93] text-white rounded-3xl p-8 sm:p-10 shadow-xl border border-white/10 flex flex-col justify-between relative overflow-hidden w-full">
-              
+
               {/* Background ambient lighting */}
               <div className="absolute top-0 right-0 w-64 h-64 bg-[#38BDF8]/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -140,7 +129,7 @@ export default function About() {
                 </div>
 
                 <blockquote className="text-gray-100 text-base sm:text-lg font-inter leading-relaxed font-normal mb-8 relative">
-                  &ldquo;To be recognised as a dependable international recruitment and human resource solutions group that helps organisations build capable workforces while creating responsible employment opportunities across communities and countries.&rdquo;
+                  &ldquo;{VISION_TEXT}&rdquo;
                 </blockquote>
               </div>
 
@@ -174,18 +163,9 @@ export default function About() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
-                  {missionPoints.map((mp, idx) => (
-                    <div key={idx} className="flex items-start gap-4 group">
-                      <div className="w-7 h-7 bg-[#E53935]/10 border border-[#E53935]/20 text-[#E53935] font-montserrat font-extrabold text-xs flex items-center justify-center rounded-xl flex-shrink-0 mt-0.5 group-hover:bg-[#E53935] group-hover:text-white transition-colors duration-200">
-                        {String(idx + 1).padStart(2, '0')}
-                      </div>
-                      <p className="text-[#475569] text-xs sm:text-sm font-inter leading-relaxed font-medium pt-0.5">
-                        {mp}
-                      </p>
-                    </div>
-                  ))}
-                </div>
+                <p className="text-[#475569] text-sm sm:text-base font-inter leading-relaxed font-medium">
+                  {MISSION_TEXT}
+                </p>
               </div>
             </div>
           </motion.div>
@@ -208,9 +188,9 @@ export default function About() {
                 Our Core Values
               </h3>
             </div>
-            
+
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {coreValues.map((val, idx) => (
+              {CORE_VALUES.map((val, idx) => (
                 <div key={idx} className="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-sm hover:border-[#243B93]/40 hover:shadow-md transition-all duration-200 flex flex-col justify-between">
                   <div>
                     <h4 className="font-montserrat font-bold text-[#243B93] text-lg mb-2 flex items-center justify-between">

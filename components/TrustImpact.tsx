@@ -20,23 +20,23 @@ const stats = [
     color: '#E53935',
   },
   {
-    value: '12+',
-    label: 'Core Industries Served',
-    desc: 'Deep domain expertise across operational and technical sectors',
+    value: '25',
+    label: 'Industry Sectors Served',
+    desc: 'Recruitment and HR support across 25 operational, technical and professional sectors',
     icon: Building2,
     color: '#0EA5E9',
   },
   {
-    value: '6',
-    label: 'Primary Sourcing Countries',
-    desc: 'Established candidate recruitment networks across South Asia and Africa',
+    value: '7',
+    label: 'International Sourcing Markets',
+    desc: 'Sourcing across India, Nepal, Pakistan, Bangladesh, Sri Lanka, Uganda and Ghana plus UAE local recruitment',
     icon: Globe2,
     color: '#243B93',
   },
   {
-    value: '3',
-    label: 'UAE Business Operations',
-    desc: 'Operations across Sharjah, Abu Dhabi and Dubai',
+    value: 'UAE',
+    label: 'United Arab Emirates Operations',
+    desc: 'Supporting employers across the United Arab Emirates since 2018',
     icon: Building,
     color: '#E53935',
   },
@@ -54,8 +54,8 @@ export default function TrustImpact() {
   const inView = useInView(ref, { once: false, amount: 0.2 });
 
   return (
-    <section id="trust-impact" className="py-16 sm:py-20 bg-[#F8FAFC]" ref={ref}>
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="trust-impact" className="py-10 sm:py-14 bg-[#F8FAFC]" ref={ref}>
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <motion.div

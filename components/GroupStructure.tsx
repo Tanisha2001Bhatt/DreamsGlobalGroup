@@ -10,8 +10,8 @@ export default function GroupStructure() {
   const inView = useInView(ref, { once: false, amount: 0.2 });
 
   return (
-    <section id="group-structure" className="py-16 sm:py-24 bg-[#F8FAFC]" ref={ref}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="group-structure" className="py-10 sm:py-14 bg-[#F8FAFC]" ref={ref}>
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Header - 100% PDF Copy */}
         <motion.div
@@ -27,7 +27,7 @@ export default function GroupStructure() {
             The Dreams Global Group
           </h2>
           <p className="text-[#64748B] text-base lg:text-lg max-w-3xl mx-auto font-inter leading-relaxed">
-            Dreams Global Group brings together specialised recruitment and HR consultancy capabilities through UAE-based business operations in Sharjah, Abu Dhabi and Dubai. Our Group supports employers with overseas and local recruitment, bulk manpower solutions, professional search and practical HR consultancy across diverse industries.
+            Based in the United Arab Emirates, our two businesses support employers across industries. We coordinate candidate sourcing, pre-selection and interviews, with documentation, deployment and follow-up support as applicable to each assignment.
           </p>
         </motion.div>
 
@@ -98,13 +98,13 @@ export default function GroupStructure() {
                         Dreams Global HR Consultancy
                       </h3>
                       <div className="text-[#243B93] text-xs font-montserrat font-bold mt-0.5">
-                        HR Consultancy and Workforce Advisory
+                        Local &amp; Overseas Recruitment · HR Support Services · ISO 9001:2015
                       </div>
                     </div>
                   </div>
 
                   <p className="text-[#64748B] text-xs sm:text-sm font-inter leading-relaxed mb-6 font-normal">
-                    Established in Sharjah in December 2018, Dreams Global HR Consultancy provides professional HR consultancy, workforce planning and recruitment-related advisory services. The consultancy also has an Abu Dhabi business operation licensed for Human Resources Consultancy.
+                    Local and overseas recruitment for blue-collar and white-collar roles, together with HR support services. Dreams Global HR Consultancy is ISO 9001:2015 certified.
                   </p>
                 </div>
 
@@ -138,13 +138,13 @@ export default function GroupStructure() {
                         Dreams Global Recruitment Agency
                       </h3>
                       <div className="text-[#E53935] text-xs font-montserrat font-bold mt-0.5">
-                        Overseas, Local and Professional Recruitment
+                        Local &amp; Overseas Recruitment · HR Support Services
                       </div>
                     </div>
                   </div>
 
                   <p className="text-[#64748B] text-xs sm:text-sm font-inter leading-relaxed mb-6 font-normal">
-                    Based in Dubai, Dreams Global Recruitment Agency specialises in blue-collar recruitment, bulk manpower requirements, local recruitment and specialised white-collar search. We connect employers with skilled, semi-skilled, unskilled and professional candidates through established sourcing networks.
+                    Local and overseas recruitment for blue-collar and white-collar roles, together with HR support services across professional, skilled, semi-skilled and unskilled personnel.
                   </p>
                 </div>
 

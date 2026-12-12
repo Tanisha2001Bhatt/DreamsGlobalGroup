@@ -59,7 +59,7 @@ export default function PageLoader() {
               transition={{ duration: 0.5, delay: 0.25 }}
               className="font-inter italic text-xs font-bold text-[#38BDF8] tracking-widest uppercase mb-8"
             >
-              Follow Our Dreams
+              Follow your Dreams
             </motion.div>
 
             {/* Loading Bar */}

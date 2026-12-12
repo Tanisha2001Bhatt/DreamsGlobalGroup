@@ -50,7 +50,7 @@ export default function Header() {
           : 'shadow-sm py-3.5'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-4">
 
           {/* Logo with Tagline */}
@@ -61,7 +61,7 @@ export default function Header() {
                 Dreams Global Group
               </span>
               <span className="font-inter italic text-[11px] font-bold text-[#E53935] tracking-wide leading-tight">
-                Follow Our Dreams
+                Follow your Dreams
               </span>
             </div>
           </a>
@@ -97,7 +97,7 @@ export default function Header() {
               onClick={() => handleNav('#contact')}
               className="hidden sm:inline-flex items-center px-5 py-2.5 bg-[#243B93] text-white text-[13px] font-montserrat font-extrabold rounded-xl hover:bg-[#1a2d7a] transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-0.5"
             >
-              Request Manpower
+              Discuss Your Requirements
             </a>
 
             {/* Mobile hamburger */}
@@ -119,7 +119,7 @@ export default function Header() {
         }`}
       >
         <div className="bg-white border-t border-gray-200 shadow-xl">
-          <div className="max-w-7xl mx-auto px-4 py-3 space-y-1">
+          <div className="max-w-[1360px] mx-auto px-4 py-3 space-y-1">
             {navLinks.map((link) => {
               const isActive = active === link.href;
               return (
@@ -144,7 +144,7 @@ export default function Header() {
                 onClick={() => handleNav('#contact')}
                 className="flex items-center justify-center w-full px-4 py-3 bg-[#243B93] text-white text-sm font-montserrat font-extrabold rounded-xl hover:bg-[#1a2d7a] transition-all duration-200"
               >
-                Request Manpower
+                Discuss Your Requirements
               </a>
             </div>
           </div>

@@ -1,6 +1,10 @@
 'use client';
 
 import { motion, useInView } from 'framer-motion';
+import {
+  PROCESS_DISCLAIMER,
+  RECRUITMENT_PROCESS_STEPS,
+} from '@/lib/shared-content';
 import { useRef } from 'react';
 import {
   Globe2, UserCheck, Users, Search, Truck, CheckSquare,
@@ -59,50 +63,39 @@ const services = [
   },
   {
     num: '8',
-    title: 'Recruitment Documentation Coordination',
-    desc: 'Coordination of selected-candidate documents and recruitment stages with employers, candidates and authorised parties according to the agreed scope.',
+    title: 'Visa & PRO Services Coordination',
+    desc: 'Coordinate documentation for employment visa applications, renewals and cancellations, as applicable.',
     icon: FileCheck,
     color: '#E53935',
   },
   {
     num: '9',
-    title: 'Workforce Planning',
-    desc: 'Support in defining manpower categories, numbers, timelines, sourcing priorities and recruitment strategy.',
+    title: 'Payroll & Salary Processing Coordination',
+    desc: 'Coordinate payroll inputs, salary processing and related employee records within the agreed scope.',
     icon: BarChart3,
     color: '#0EA5E9',
   },
   {
     num: '10',
-    title: 'Executive and Professional Search',
-    desc: 'Confidential and targeted recruitment for specialist, managerial and senior operational appointments.',
-    icon: Search,
+    title: 'Manpower Supply & Temporary Staffing',
+    desc: 'Coordinate additional personnel for temporary staffing, project work and changing workforce requirements.',
+    icon: Users,
     color: '#243B93',
   },
   {
     num: '11',
-    title: 'HR Consultancy',
-    desc: 'Practical HR advisory covering workforce requirements, role definition, recruitment strategy and people-related organisational needs.',
+    title: 'Employee Onboarding & Offboarding Support',
+    desc: 'Assist with joining arrangements, employee documentation, handovers and exit coordination within the agreed scope.',
     icon: Briefcase,
     color: '#E53935',
   },
   {
     num: '12',
-    title: 'Post-Placement Support',
-    desc: 'Recruitment-related follow-up after joining in accordance with the agreed service, guarantee and replacement terms.',
+    title: 'Skills Assessment & Background Verification',
+    desc: 'Arrange role-related skill tests and background checks within the agreed scope and applicable requirements.',
     icon: HeartHandshake,
     color: '#0EA5E9',
   },
-];
-
-const recruitmentSteps = [
-  { step: '1', title: 'Requirement review', desc: 'Confirm job categories, numbers, salary, duty hours, benefits, experience, interview method and joining schedule.' },
-  { step: '2', title: 'Sourcing plan', desc: 'Select appropriate source markets, recruitment channels and campaign methods.' },
-  { step: '3', title: 'Screening', desc: 'Review candidate experience, skills, availability, documents and acceptance of employment terms.' },
-  { step: '4', title: 'Client selection', desc: 'Arrange online or in-person interviews and trade tests where required.' },
-  { step: '5', title: 'Offer and documentation', desc: 'Communicate selection, obtain acceptance and coordinate required documents.' },
-  { step: '6', title: 'Medical and statutory process', desc: 'Coordinate applicable medical, visa and emigration stages within the agreed responsibilities.' },
-  { step: '7', title: 'Pre-departure preparation', desc: 'Brief selected candidates on the employer, job terms, travel and workplace expectations.' },
-  { step: '8', title: 'Deployment and follow-up', desc: 'Coordinate joining information and conduct recruitment-related follow-up after deployment.' },
 ];
 
 export default function Services() {
@@ -110,8 +103,8 @@ export default function Services() {
   const inView = useInView(ref, { once: true, margin: '-100px' });
 
   return (
-    <section id="services" className="py-14 sm:py-20 bg-white" ref={ref}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="services" className="py-10 sm:py-14 bg-white" ref={ref}>
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -126,7 +119,7 @@ export default function Services() {
             Comprehensive Recruitment and Workforce Solutions
           </h2>
           <p className="text-[#64748B] text-base lg:text-lg max-w-3xl mx-auto font-inter leading-relaxed">
-            From overseas blue-collar recruitment to specialised professional search and HR consultancy, Dreams Global provides practical services built around each employer&apos;s workforce requirement.
+            From local and overseas blue-collar and white-collar recruitment to coordinated HR support services, Dreams Global provides practical solutions built around your workforce requirements.
           </p>
         </motion.div>
 
@@ -186,15 +179,15 @@ export default function Services() {
               METHODOLOGY
             </span>
             <h3 className="font-montserrat font-extrabold text-2xl sm:text-3xl text-white mb-3">
-              Our Recruitment Process
+              How Recruitment Works
             </h3>
             <p className="text-white/70 text-sm font-inter">
-              A structured 8-step execution plan designed to deliver reliable results with complete clarity and accountability.
+              Clear coordination from the initial requirement to client feedback.
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {recruitmentSteps.map((s, idx) => (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            {RECRUITMENT_PROCESS_STEPS.map((s, idx) => (
               <div
                 key={s.step}
                 className="bg-white/5 border border-white/10 rounded-2xl p-5 hover:bg-white/10 transition-colors duration-200 flex flex-col justify-between relative group"
@@ -202,9 +195,9 @@ export default function Services() {
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <span className="w-8 h-8 rounded-lg bg-[#0EA5E9] text-white font-montserrat font-extrabold text-xs flex items-center justify-center">
-                      {s.step}
+                      {s.step.padStart(2, '0')}
                     </span>
-                    {idx < recruitmentSteps.length - 1 && (
+                    {idx < RECRUITMENT_PROCESS_STEPS.length - 1 && (
                       <ArrowRight size={14} className="text-white/30 hidden lg:block" />
                     )}
                   </div>
@@ -218,6 +211,9 @@ export default function Services() {
               </div>
             ))}
           </div>
+          <p className="text-center text-white/60 text-xs font-inter mt-6">
+            {PROCESS_DISCLAIMER}
+          </p>
         </motion.div>
 
       </div>

@@ -15,9 +15,9 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://dreamsglobalgroup.com'),
-  title: 'Dreams Global Group | Blue-Collar Recruitment Agency UAE',
+  title: 'Dreams Global Group | Recruitment and HR Support UAE',
   description:
-    'UAE-based specialists in overseas and local blue-collar recruitment, bulk manpower requirements and specialised white-collar search.',
+    'UAE-based Dreams Global Group brings together Dreams Global HR Consultancy and Dreams Global Recruitment Agency for local and overseas blue-collar and white-collar recruitment and HR support.',
   keywords: [
     'Dreams Global Group',
     'Blue-Collar Recruitment Agency UAE',
@@ -29,18 +29,18 @@ export const metadata: Metadata = {
     'Manpower supply UAE',
   ],
   openGraph: {
-    title: 'Dreams Global Group | Blue-Collar Recruitment Agency UAE',
+    title: 'Dreams Global Group | Recruitment and HR Support UAE',
     description:
-      'UAE-based specialists in overseas and local blue-collar recruitment, bulk manpower requirements and specialised white-collar search.',
+      'UAE-based Dreams Global Group brings together Dreams Global HR Consultancy and Dreams Global Recruitment Agency for local and overseas blue-collar and white-collar recruitment and HR support.',
     url: 'https://dreamsglobalgroup.com',
     siteName: 'Dreams Global Group',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Dreams Global Group | Blue-Collar Recruitment Agency UAE',
+    title: 'Dreams Global Group | Recruitment and HR Support UAE',
     description:
-      'UAE-based specialists in overseas and local blue-collar recruitment, bulk manpower requirements and specialised white-collar search.',
+      'UAE-based Dreams Global Group brings together Dreams Global HR Consultancy and Dreams Global Recruitment Agency for local and overseas blue-collar and white-collar recruitment and HR support.',
   },
 };
 
