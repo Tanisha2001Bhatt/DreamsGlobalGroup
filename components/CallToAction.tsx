@@ -9,87 +9,62 @@ export default function CallToAction() {
   const inView = useInView(ref, { once: true, margin: '-100px' });
 
   return (
-    <section className="py-10 sm:py-14 bg-white" ref={ref}>
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-12 sm:py-16 bg-white" ref={ref}>
+      <div className="w-full px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-          className="relative bg-gradient-to-br from-[#243B93] via-[#1a2d7a] to-[#0F172A] rounded-3xl overflow-hidden shadow-2xl"
+          transition={{ duration: 0.55 }}
+          className="relative rounded-2xl overflow-hidden bg-[#0B1536] text-white shadow-xl"
         >
-          {/* Background decorative elements */}
-          <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#0EA5E9]/10 rounded-full translate-y-1/2 -translate-x-1/2 pointer-events-none" />
+          {/* Approved Brochure Corporate Team Photography + Deep Navy Scrim */}
+          <div className="absolute inset-0 pointer-events-none">
+            <img
+              src="/images/hr-consultancy-hero.jpg"
+              alt="Dreams Global corporate and recruitment team"
+              className="w-full h-full object-cover object-top opacity-35"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0B1536]/90 via-[#0B1536]/75 to-[#0B1536]/90" />
+          </div>
 
           {/* Content */}
-          <div className="relative z-10 px-8 py-16 sm:px-16 sm:py-20 text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 bg-white/10 border border-white/20 rounded-full mb-6"
-            >
-              <span className="w-2 h-2 bg-[#0EA5E9] rounded-full animate-pulse" />
-              <span className="text-white/90 text-xs font-montserrat font-bold tracking-widest uppercase">
-                READY TO PARTNER?
-              </span>
-            </motion.div>
+          <div className="relative z-10 px-6 py-12 sm:px-14 sm:py-16 text-center">
+            <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-[#38BDF8] text-[11px] font-montserrat font-bold tracking-[0.18em] uppercase mb-5">
+              READY TO PARTNER?
+            </div>
 
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="font-montserrat font-extrabold text-white text-3xl sm:text-4xl lg:text-5xl mb-6 max-w-4xl mx-auto leading-tight"
-            >
+            <h2 className="font-montserrat font-extrabold text-white text-2xl sm:text-4xl lg:text-[42px] leading-[1.15] tracking-tight max-w-3xl mx-auto mb-4">
               Partner With a Recruitment Group That Understands Your Workforce
-            </motion.h2>
+            </h2>
 
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="text-white/80 text-base sm:text-lg max-w-3xl mx-auto mb-10 font-inter leading-relaxed"
-            >
+            <p className="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mb-8 font-inter leading-relaxed">
               Share your job categories, required numbers, location and target joining date. Our team will review the requirement and recommend a practical sourcing and recruitment approach.
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.5 }}
-              className="flex flex-wrap gap-4 justify-center mb-10"
-            >
+            <div className="flex flex-wrap items-center justify-center gap-3.5 mb-10">
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-[#E53935] text-white font-montserrat font-bold text-sm rounded-xl hover:bg-[#c62828] transition-all duration-200 hover:shadow-xl hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#C62828] hover:bg-[#a91f1f] text-white font-montserrat font-bold text-sm rounded-xl shadow-md transition-colors"
               >
                 Discuss Your Requirements
                 <ArrowRight size={16} />
               </a>
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-white text-[#243B93] font-montserrat font-bold text-sm rounded-xl hover:bg-gray-50 transition-all duration-200 hover:shadow-xl hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 px-7 py-3.5 bg-white hover:bg-slate-100 text-[#0B1536] font-montserrat font-bold text-sm rounded-xl shadow-sm transition-colors"
               >
-                <Phone size={16} />
+                <Phone size={15} className="text-[#243B93]" />
                 Contact Us
               </a>
-            </motion.div>
+            </div>
 
-            {/* Trust Line */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={inView ? { opacity: 1 } : {}}
-              transition={{ duration: 0.6, delay: 0.7 }}
-              className="pt-6 border-t border-white/10 flex flex-wrap justify-center items-center gap-x-4 gap-y-2 text-xs text-white/70 font-montserrat font-medium"
-            >
-              <span>10,000+ Placements</span>
-              <span>•</span>
-              <span>Since 2018</span>
-              <span>•</span>
-              <span>Multi-Country Sourcing</span>
-              <span>•</span>
-              <span>UAE-Based Coordination</span>
-            </motion.div>
+            {/* Clean Divided Trust Strip */}
+            <div className="pt-6 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto text-xs font-montserrat font-semibold text-slate-200">
+              <div>25 Industries</div>
+              <div>Since 2018</div>
+              <div>7 Sourcing Markets</div>
+              <div>UAE-Based Coordination</div>
+            </div>
           </div>
         </motion.div>
       </div>

@@ -1,6 +1,17 @@
+'use client';
+
+import { usePathname } from 'next/navigation';
 import DGLogo from '@/components/DGLogo';
 
 export default function Loading() {
+  const pathname = usePathname();
+
+  const title = pathname?.startsWith('/hr-consultancy')
+    ? 'Dreams Global HR Consultancy'
+    : pathname?.startsWith('/recruitment-agency')
+    ? 'Dreams Global Recruitment Agency'
+    : 'Dreams Global Group';
+
   return (
     <div className="fixed inset-0 z-[100] bg-[#0B1536] flex flex-col items-center justify-center text-white overflow-hidden font-inter">
       <div className="absolute w-[400px] h-[400px] bg-[#243B93]/40 rounded-full blur-[100px] pointer-events-none" />
@@ -14,11 +25,11 @@ export default function Loading() {
         </div>
 
         <h2 className="font-montserrat font-extrabold text-xl sm:text-2xl text-white tracking-tight mb-1">
-          Dreams Global Group
+          {title}
         </h2>
 
         <div className="font-inter italic text-xs font-bold text-[#38BDF8] tracking-widest uppercase mb-8">
-          Follow your Dreams
+          Follow Your Dreams
         </div>
 
         <div className="w-[180px] h-1 bg-white/10 rounded-full overflow-hidden relative">

@@ -4,7 +4,11 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import DGLogo from './DGLogo';
 
-export default function PageLoader() {
+export default function PageLoader({
+  title = 'Dreams Global Group',
+}: {
+  title?: string;
+}) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -49,7 +53,7 @@ export default function PageLoader() {
               transition={{ duration: 0.5, delay: 0.15 }}
               className="font-montserrat font-extrabold text-xl sm:text-2xl text-white tracking-tight mb-1"
             >
-              Dreams Global Group
+              {title}
             </motion.h2>
 
             {/* Tagline */}
@@ -59,7 +63,7 @@ export default function PageLoader() {
               transition={{ duration: 0.5, delay: 0.25 }}
               className="font-inter italic text-xs font-bold text-[#38BDF8] tracking-widest uppercase mb-8"
             >
-              Follow your Dreams
+              Follow Your Dreams
             </motion.div>
 
             {/* Loading Bar */}

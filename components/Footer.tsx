@@ -1,9 +1,21 @@
 'use client';
 
 import Link from 'next/link';
-import { MapPin, Phone, Mail, Globe } from 'lucide-react';
+import {
+  MapPin,
+  Phone,
+  Mail,
+  Globe,
+  FileDown,
+  ArrowRight,
+  ArrowUpRight,
+} from 'lucide-react';
 import DGLogo from './DGLogo';
-import { BRAND } from '@/lib/shared-content';
+import {
+  BRAND,
+  COMPLIANCE_REGULATORY_NOTE,
+  INDUSTRIES_25_FULL,
+} from '@/lib/shared-content';
 
 const quickLinks = [
   { label: 'Home', href: '#home' },
@@ -17,185 +29,217 @@ const quickLinks = [
 ];
 
 const services = [
-  'Local Recruitment',
-  'Overseas Recruitment',
-  'Blue-Collar Recruitment',
-  'White-Collar Recruitment',
-  'Visa & PRO Services',
-  'HR Support Services',
-];
-
-const industries = [
-  'Facilities Management',
-  'Hospitality & Catering',
-  'Construction & Fit-Out',
-  'Oil, Gas & Utilities',
-  'Marine & Ports',
-  'Manufacturing & Automotive',
-  'Warehousing & Aviation',
-  'Garments & Retail',
-  'Medical & Pharmaceuticals',
-  'Education, ICT & BPO',
-  'Administration & Banking',
+  { label: 'Overseas Recruitment', href: '#services' },
+  { label: 'Local Recruitment', href: '#services' },
+  { label: 'Blue-Collar Recruitment', href: '#services' },
+  { label: 'White-Collar Recruitment', href: '#services' },
+  { label: 'Bulk Manpower Recruitment', href: '#services' },
+  { label: 'Coordinated HR Support', href: '#services' },
 ];
 
 export default function Footer() {
+  const openIndustry = (id: string) => {
+    const el = document.getElementById('industries');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    window.dispatchEvent(new CustomEvent('dgg:open-industry', { detail: id }));
+  };
+
   return (
-    <footer className="bg-[#0F172A] text-white overflow-hidden">
-      {/* Main Footer Content */}
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-10">
-          
-          {/* Col 1 & 2 – About & Logo */}
-          <div className="lg:col-span-2 min-w-0">
-            <div className="mb-4">
-              <DGLogo variant="light" size="sm" />
-            </div>
-            <div className="text-xs font-montserrat font-bold text-[#0EA5E9] tracking-wider uppercase mb-4">
-              {BRAND.tagline}
-            </div>
-            <p className="text-white/60 text-xs sm:text-sm font-inter leading-relaxed mb-6">
-              Dreams Global Group brings together Dreams Global HR Consultancy and Dreams Global Recruitment Agency in the United Arab Emirates. Both provide local and overseas recruitment for blue-collar and white-collar roles, along with HR support services across 25 industry sectors.
-            </p>
-            
-            {/* Footer Contact Details */}
-            <div className="space-y-2.5 border-t border-white/10 pt-5">
-              <div className="flex items-start gap-3">
-                <MapPin size={15} className="text-[#0EA5E9] mt-0.5 flex-shrink-0" />
-                <span className="text-white/70 text-xs font-inter leading-relaxed">
-                  {BRAND.location}
-                </span>
+    <footer className="bg-[#0B1536] text-slate-300 border-t border-white/10">
+      <div className="w-full px-4 sm:px-6 lg:px-8 pt-12 pb-8">
+        {/* Top Brand & Quick Action Strip */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-white/10">
+          <div className="flex items-center gap-3.5">
+            <DGLogo size="sm" />
+            <div>
+              <div className="text-white font-montserrat font-extrabold text-lg sm:text-xl tracking-tight">
+                {BRAND.groupName}
               </div>
-              <div className="flex items-start gap-3">
-                <Phone size={15} className="text-[#0EA5E9] mt-0.5 flex-shrink-0" />
-                <div className="text-white/70 text-xs font-inter flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <a href={BRAND.recruitmentPhoneHref} className="hover:text-white">{BRAND.recruitmentPhone}</a>
-                  <span>|</span>
-                  <a href={BRAND.officePhoneHref} className="hover:text-white">{BRAND.officePhone}</a>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <Mail size={15} className="text-[#0EA5E9] mt-0.5 flex-shrink-0" />
-                <div className="text-white/70 text-xs font-inter flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0">
-                  <a href={`mailto:${BRAND.primaryEmail}`} className="hover:text-white transition-colors break-all">
-                    {BRAND.primaryEmail}
-                  </a>
-                  <span>|</span>
-                  <a href={`mailto:${BRAND.secondaryEmail}`} className="hover:text-white transition-colors break-all">
-                    {BRAND.secondaryEmail}
-                  </a>
-                </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <Globe size={15} className="text-[#0EA5E9] flex-shrink-0" />
-                <span className="text-white/70 text-xs font-inter">{BRAND.website}</span>
+              <div className="text-[11px] font-montserrat font-bold tracking-widest uppercase text-[#38BDF8]">
+                {BRAND.tagline}
               </div>
             </div>
           </div>
 
-          {/* Col 3 – Quick Links */}
-          <div>
-            <h4 className="font-montserrat font-bold text-white text-sm mb-4 tracking-wide uppercase">
-              Quick Links
-            </h4>
-            <ul className="space-y-2">
-              {quickLinks.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className="text-white/60 text-xs font-inter hover:text-white transition-colors duration-200 flex items-center gap-2 group"
-                  >
-                    <span className="w-1 h-1 bg-[#243B93] rounded-full group-hover:bg-[#0EA5E9] transition-colors" />
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href={BRAND.brochurePdfHref}
+              download="Dreams-Global-Company-Profile.pdf"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-montserrat font-bold transition-colors"
+            >
+              <FileDown className="w-4 h-4 text-[#38BDF8]" />
+              Download Company Profile (PDF)
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#243B93] hover:bg-[#1a2d7a] text-white text-xs font-montserrat font-bold shadow-sm transition-colors"
+            >
+              Discuss Your Requirements
+              <ArrowRight className="w-3.5 h-3.5" />
+            </a>
           </div>
-
-          {/* Col 4 – Our Services */}
-          <div>
-            <h4 className="font-montserrat font-bold text-white text-sm mb-4 tracking-wide uppercase">
-              Our Services
-            </h4>
-            <ul className="space-y-2">
-              {services.map((service) => (
-                <li key={service}>
-                  <a
-                    href="#services"
-                    className="text-white/60 text-xs font-inter hover:text-white transition-colors duration-200 flex items-center gap-2 group"
-                  >
-                    <span className="w-1 h-1 bg-[#E53935] rounded-full group-hover:bg-[#0EA5E9] transition-colors" />
-                    {service}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Col 5 – Industries & Group Companies */}
-          <div className="min-w-0">
-            <h4 className="font-montserrat font-bold text-white text-sm mb-4 tracking-wide uppercase">
-              Industries
-            </h4>
-            <ul className="space-y-1.5 mb-6">
-              {industries.map((industry) => (
-                <li key={industry}>
-                  <a
-                    href="#industries"
-                    className="text-white/60 text-[11px] font-inter hover:text-white transition-colors duration-200 flex items-center gap-2 group"
-                  >
-                    <span className="w-1 h-1 bg-[#0EA5E9] rounded-full group-hover:bg-[#E53935] transition-colors" />
-                    {industry}
-                  </a>
-                </li>
-              ))}
-            </ul>
-
-            <h4 className="font-montserrat font-bold text-white text-xs mb-3 tracking-wide uppercase">
-              Group Companies
-            </h4>
-            <div className="space-y-2">
-              <Link
-                href="/hr-consultancy"
-                className="block bg-[#243B93]/30 border border-[#243B93]/40 rounded-lg px-3 py-2 text-[11px] font-montserrat font-semibold text-white/80 hover:text-white hover:bg-[#243B93]/50 transition-all duration-200"
-              >
-                Dreams Global HR Consultancy
-              </Link>
-              <Link
-                href="/recruitment-agency"
-                className="block bg-[#E53935]/20 border border-[#E53935]/30 rounded-lg px-3 py-2 text-[11px] font-montserrat font-semibold text-white/80 hover:text-white hover:bg-[#E53935]/40 transition-all duration-200"
-              >
-                Dreams Global Recruitment Agency
-              </Link>
-            </div>
-          </div>
-
         </div>
 
-        {/* Footer Compliance Line */}
-        <div className="mt-12 pt-6 border-t border-white/10 text-center">
-          <p className="text-white/50 text-xs font-inter max-w-3xl mx-auto leading-relaxed">
-            Services are provided through the relevant Dreams Global business operation and are subject to applicable laws, regulations and regulatory approvals.
+        {/* Main 4-Column Grid */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-12 gap-8 py-10 border-b border-white/10">
+          {/* Col 1: About & Group Companies */}
+          <div className="lg:col-span-4 space-y-4">
+            <p className="text-xs sm:text-[13px] text-slate-300 font-inter leading-relaxed">
+              Dreams Global Group brings together Dreams Global HR Consultancy and Dreams Global Recruitment Agency in the UAE. We provide{' '}
+              <strong className="text-white">Overseas &amp; Local Recruitment</strong> for{' '}
+              <strong className="text-white">Blue-Collar &amp; White-Collar Roles</strong>, together with coordinated HR support across 25 industry sectors. Based in the UAE, connected globally.
+            </p>
+
+            <div className="pt-2">
+              <div className="text-[11px] font-montserrat font-bold uppercase tracking-wider text-white mb-2.5">
+                Group Companies
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <Link
+                  href="/hr-consultancy"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#243B93]/35 hover:bg-[#243B93]/60 border border-[#243B93]/50 text-xs font-montserrat font-medium text-white transition-colors"
+                >
+                  Dreams Global HR Consultancy
+                  <ArrowUpRight className="w-3 h-3 text-[#38BDF8]" />
+                </Link>
+                <Link
+                  href="/recruitment-agency"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#C62828]/25 hover:bg-[#C62828]/45 border border-[#C62828]/45 text-xs font-montserrat font-medium text-white transition-colors"
+                >
+                  Dreams Global Recruitment Agency
+                  <ArrowUpRight className="w-3 h-3 text-[#38BDF8]" />
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* Col 2 & 3: Quick Links + Services (side-by-side on mobile, 2+3 cols on lg) */}
+          <div className="grid grid-cols-2 gap-6 lg:col-span-5 lg:grid-cols-5 lg:gap-8">
+            <div className="lg:col-span-2">
+              <div className="text-[11px] font-montserrat font-bold uppercase tracking-wider text-white mb-3.5">
+                Quick Links
+              </div>
+              <ul className="space-y-2 text-xs font-inter">
+                {quickLinks.map((link) => (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      className="text-slate-300 hover:text-white transition-colors"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="lg:col-span-3">
+              <div className="text-[11px] font-montserrat font-bold uppercase tracking-wider text-white mb-3.5">
+                Services
+              </div>
+              <ul className="space-y-2 text-xs font-inter">
+                {services.map((s) => (
+                  <li key={s.label}>
+                    <a
+                      href={s.href}
+                      className="text-slate-300 hover:text-white transition-colors"
+                    >
+                      {s.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* Col 4: Contact Details */}
+          <div className="lg:col-span-3">
+            <div className="text-[11px] font-montserrat font-bold uppercase tracking-wider text-white mb-3.5">
+              Contact Details
+            </div>
+            <ul className="space-y-2.5 text-xs font-inter text-slate-300">
+              <li className="flex items-center gap-2.5">
+                <MapPin className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
+                <span>{BRAND.location}</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Phone className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
+                <a href={BRAND.recruitmentPhoneHref} className="hover:text-white transition-colors">
+                  {BRAND.recruitmentPhone}
+                </a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Phone className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
+                <a href={BRAND.officePhoneHref} className="hover:text-white transition-colors">
+                  {BRAND.officePhone}
+                </a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Mail className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
+                <a href={`mailto:${BRAND.primaryEmail}`} className="hover:text-white transition-colors break-all">
+                  {BRAND.primaryEmail}
+                </a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Mail className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
+                <a href={`mailto:${BRAND.secondaryEmail}`} className="hover:text-white transition-colors break-all">
+                  {BRAND.secondaryEmail}
+                </a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Globe className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
+                <a
+                  href={`https://${BRAND.website}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  {BRAND.website}
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Full-Width 25 Industries Directory Band */}
+        <div className="py-7 border-b border-white/10">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-3.5">
+            <div className="text-[11px] font-montserrat font-bold uppercase tracking-wider text-white">
+              Industries We Serve (25 Sectors)
+            </div>
+            <a
+              href="#industries"
+              className="inline-flex items-center gap-1 text-[11px] font-montserrat font-bold text-[#38BDF8] hover:text-white transition-colors"
+            >
+              All 25 Industries
+              <ArrowRight className="w-3 h-3" />
+            </a>
+          </div>
+          <div className="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto sm:max-h-none sm:overflow-visible pr-1 sm:pr-0">
+            {INDUSTRIES_25_FULL.map((ind) => (
+              <button
+                key={ind.id}
+                type="button"
+                onClick={() => openIndustry(ind.id)}
+                className="text-[11px] font-inter text-left px-2.5 py-1 rounded-md bg-white/5 hover:bg-white/15 border border-white/5 text-slate-300 hover:text-white transition-colors"
+              >
+                {ind.title}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Regulatory Disclaimer */}
+        <div className="mt-6 p-4 rounded-xl bg-white/[0.04] border-l-4 border-[#38BDF8]">
+          <p className="text-[11px] font-inter italic text-slate-300 leading-relaxed">
+            {COMPLIANCE_REGULATORY_NOTE}
           </p>
         </div>
-      </div>
 
-      {/* Bottom Bar – Legal Links & Copyright */}
-      <div className="border-t border-white/8 bg-[#090D16]">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-5">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="text-white/40 text-xs font-inter text-center sm:text-left">
-              © 2026 Dreams Global Group. All rights reserved.
-            </p>
-            <div className="flex items-center gap-6 text-xs text-white/40 font-inter">
-              <span className="hover:text-white cursor-pointer transition-colors">Privacy Policy</span>
-              <span>|</span>
-              <span className="hover:text-white cursor-pointer transition-colors">Terms of Use</span>
-              <span>|</span>
-              <span className="hover:text-white cursor-pointer transition-colors">Candidate Disclaimer</span>
-            </div>
-          </div>
+        {/* Copyright */}
+        <div className="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+          <div>&copy; 2026 Dreams Global Group. All rights reserved.</div>
+          <div className="font-montserrat font-semibold text-slate-300">{BRAND.tagline}</div>
         </div>
       </div>
     </footer>

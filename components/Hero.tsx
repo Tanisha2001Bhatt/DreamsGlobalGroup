@@ -1,137 +1,122 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ArrowRight, Users, Building2, Globe, Calendar } from 'lucide-react';
+import { ArrowRight, Globe, Building2, Calendar, ShieldCheck } from 'lucide-react';
 
 const stats = [
-  { value: '10,000+', label: 'Successful Placements', icon: Users },
-  { value: 'Since 2018', label: 'Serving Employers from the UAE', icon: Calendar },
-  { value: '7', label: 'International Sourcing Markets', icon: Globe },
-  { value: '25', label: 'Industry Sectors Served', icon: Building2 },
+  { value: 'Since 2018', label: 'Original HR Consultancy', icon: Calendar },
+  { value: '7', label: 'Overseas Sourcing Markets', icon: Globe },
+  { value: '25', label: 'Industry Sectors', icon: Building2 },
+  { value: 'UAE-Based', label: 'Recruitment Coordination', icon: ShieldCheck },
 ];
 
 export default function Hero() {
   return (
-    <section id="home" className="relative min-h-screen flex flex-col bg-[#0F172A] text-white overflow-hidden">
-      {/* Background Image + Perfect Gradient Overlay (Dark behind text on left, clear on right) */}
+    <section
+      id="home"
+      className="relative min-h-[88vh] flex flex-col justify-between bg-[#0B1536] text-white overflow-hidden"
+    >
+      {/* Editorial Background Photography + Directional Corporate Scrim */}
       <div className="absolute inset-0 z-0">
         <img
           src="https://images.pexels.com/photos/1181406/pexels-photo-1181406.jpeg?auto=compress&cs=tinysrgb&w=1920&q=80"
-          alt="Global business leadership"
+          alt="Corporate leadership team discussing workforce planning"
           className="w-full h-full object-cover object-center"
         />
-        {/* Directional gradient overlay: Dark solid on left for text readability, subtle & transparent on right so the background image is vibrant */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0F172A] via-[#0F172A]/85 to-[#0F172A]/35" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-transparent to-[#0F172A]/60" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B1536] via-[#0B1536]/88 to-[#0B1536]/45" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0B1536] via-transparent to-[#0B1536]/50" />
       </div>
 
-
-      {/* Main content */}
-      <div className="relative z-10 flex-1 flex items-center pt-24 pb-4">
-        <div className="max-w-[1360px] mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6 pb-2">
+      {/* Main Content */}
+      <div className="relative z-10 flex-1 flex items-center pt-28 pb-10 sm:pt-32 sm:pb-12">
+        <div className="w-full w-full px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            
-            {/* Eyebrow Badge */}
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-[#0EA5E9]/50 bg-[#0EA5E9]/20 backdrop-blur-md mb-5 shadow-md"
+              transition={{ duration: 0.45 }}
+              className="mb-4"
             >
-              <span className="w-2.5 h-2.5 rounded-full bg-[#0EA5E9] animate-pulse" />
-              <span className="text-[#38BDF8] text-xs font-montserrat font-bold tracking-[0.15em] uppercase">
-                UAE-BASED RECRUITMENT AND WORKFORCE SOLUTIONS GROUP
+              <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-[#38BDF8] text-xs font-montserrat font-bold tracking-[0.15em] uppercase">
+                UAE-BASED RECRUITMENT AND HR SUPPORT GROUP
               </span>
             </motion.div>
 
-            {/* Headline - Ultra Bold Bright White */}
             <motion.h1
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.1 }}
-              className="font-montserrat font-extrabold text-white leading-[1.1] mb-5 drop-shadow-lg"
-              style={{ fontSize: 'clamp(2.3rem, 5vw, 3.8rem)' }}
-            >
-              Recruitment and <span className="text-[#38BDF8]">HR Support</span> for UAE Employers
-            </motion.h1>
-
-            {/* Supporting Paragraph - High Contrast */}
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-white font-inter text-base sm:text-lg leading-[1.75] mb-6 max-w-2xl drop-shadow font-medium"
-            >
-              Dreams Global Group brings together Dreams Global HR Consultancy and Dreams Global Recruitment Agency. Both provide local and overseas recruitment for blue-collar and white-collar roles, covering professional, skilled, semi-skilled and unskilled personnel, along with HR support services.
-            </motion.p>
-
-            {/* Action Buttons */}
-            <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="flex flex-wrap gap-3 mb-5"
+              transition={{ duration: 0.5, delay: 0.08 }}
+              className="font-montserrat font-extrabold text-white leading-[1.08] tracking-tight mb-3"
+              style={{ fontSize: 'clamp(2.2rem, 4.6vw, 3.6rem)' }}
+            >
+              Based in the UAE. <span className="text-[#38BDF8]">Connected Globally.</span>
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.12 }}
+              className="text-white font-montserrat font-bold text-base sm:text-lg mb-5"
+            >
+              <strong>Overseas &amp; Local Recruitment</strong> for <strong>Blue-Collar &amp; White-Collar Roles</strong>
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.16 }}
+              className="space-y-3 text-slate-200 font-inter text-sm sm:text-base leading-[1.7] mb-8 max-w-2xl"
+            >
+              <p>
+                Dreams Global Group brings together <strong>Dreams Global HR Consultancy</strong> and <strong>Dreams Global Recruitment Agency</strong>. We provide <strong>Overseas &amp; Local Recruitment</strong> for <strong>Blue-Collar &amp; White-Collar Roles</strong>, covering professional, skilled, semi-skilled and unskilled personnel across 25 industry sectors, together with coordinated HR support services.
+              </p>
+              <p>
+                Our primary markets are the UAE and other GCC countries. Through our international sourcing network, we also welcome recruitment enquiries from Europe, Russia, Southeast Asia, East Asia and Oceania.
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.24 }}
+              className="flex flex-wrap gap-3.5"
             >
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#243B93] text-white font-montserrat font-bold text-sm rounded-xl hover:bg-[#1a2d7a] transition-all duration-200 hover:shadow-xl hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#243B93] text-white font-montserrat font-bold text-sm rounded-lg hover:bg-[#1a2d7a] transition-colors shadow-sm"
               >
                 Discuss Your Requirements
                 <ArrowRight size={16} />
               </a>
               <a
                 href="#group-structure"
-                className="inline-flex items-center gap-2 px-6 py-3.5 bg-white text-[#243B93] font-montserrat font-extrabold text-sm rounded-xl hover:bg-gray-100 transition-all duration-200 hover:shadow-xl hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 px-6 py-3.5 bg-white text-[#0F172A] font-montserrat font-bold text-sm rounded-lg hover:bg-slate-100 transition-colors shadow-sm"
               >
                 Explore Our Group
               </a>
-            </motion.div>
-
-            {/* Optional Trust Line */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="pt-3.5 border-t border-white/25 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-white font-montserrat font-bold tracking-wide drop-shadow"
-            >
-              <span>UAE-Based</span>
-              <span className="text-[#38BDF8]">•</span>
-              <span>Local &amp; Overseas Recruitment</span>
-              <span className="text-[#38BDF8]">•</span>
-              <span>Blue-Collar &amp; White-Collar Roles</span>
-              <span className="text-[#38BDF8]">•</span>
-              <span>HR Support Services</span>
             </motion.div>
           </div>
         </div>
       </div>
 
-      {/* Homepage Statistics Bar */}
-      <div className="relative z-10 bg-[#070D1E]/90 backdrop-blur-md border-t border-white/15">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 sm:grid-cols-4">
-            {stats.map((stat, i) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.5 + i * 0.08 }}
-                className={`flex items-center gap-4 py-5 px-6 ${
-                  i < 3 ? 'sm:border-r border-white/15' : ''
-                }`}
-              >
-                <div className="w-11 h-11 rounded-xl bg-[#243B93]/80 border border-[#38BDF8]/30 flex items-center justify-center flex-shrink-0 shadow-sm">
-                  <stat.icon size={20} className="text-[#38BDF8]" />
+      {/* Corporate KPI Strip */}
+      <div className="relative z-10 bg-[#070D1E]/95 border-t border-white/10">
+        <div className="w-full px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
+            {stats.map((stat) => (
+              <div key={stat.label} className="flex items-center gap-4 py-5 px-4 sm:px-6">
+                <div className="w-10 h-10 rounded-lg bg-[#243B93]/60 border border-white/10 flex items-center justify-center flex-shrink-0">
+                  <stat.icon size={18} className="text-[#38BDF8]" />
                 </div>
                 <div>
                   <div className="font-montserrat font-extrabold text-white text-lg sm:text-xl leading-none">
                     {stat.value}
                   </div>
-                  <div className="text-gray-300 text-xs font-inter mt-1 leading-tight font-medium">
+                  <div className="text-slate-300 text-xs font-inter mt-1 leading-tight">
                     {stat.label}
                   </div>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

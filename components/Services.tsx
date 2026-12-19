@@ -1,221 +1,210 @@
 'use client';
 
 import { motion, useInView } from 'framer-motion';
-import {
-  PROCESS_DISCLAIMER,
-  RECRUITMENT_PROCESS_STEPS,
-} from '@/lib/shared-content';
 import { useRef } from 'react';
 import {
-  Globe2, UserCheck, Users, Search, Truck, CheckSquare,
-  FileCheck, CalendarCheck, BarChart3, Briefcase, HeartHandshake, ArrowRight
+  Globe2,
+  UserCheck,
+  Users,
+  Search,
+  Truck,
+  CheckSquare,
+  CalendarCheck,
+  FileCheck,
+  BarChart3,
+  Briefcase,
+  ShieldCheck,
+  HardHat,
+  Compass,
 } from 'lucide-react';
+import {
+  HR_SUPPORT_INTRO,
+  HR_SUPPORT_SERVICES,
+  PROCESS_DISCLAIMER,
+  RECRUITMENT_ADVISORY_5,
+  RECRUITMENT_PROCESS_STEPS,
+  RECRUITMENT_SERVICES_8,
+} from '@/lib/shared-content';
 
-const services = [
-  {
-    num: '1',
-    title: 'Overseas Recruitment',
-    desc: 'Recruitment of skilled, semi-skilled, unskilled and professional candidates from established overseas source markets.',
-    icon: Globe2,
-    color: '#243B93',
-  },
-  {
-    num: '2',
-    title: 'UAE Local Recruitment',
-    desc: 'Sourcing candidates already available in the UAE for urgent, replacement and locally experienced workforce requirements.',
-    icon: UserCheck,
-    color: '#E53935',
-  },
-  {
-    num: '3',
-    title: 'Bulk Manpower Recruitment',
-    desc: 'Structured recruitment campaigns for high-volume, multi-category and recurring manpower requirements.',
-    icon: Users,
-    color: '#0EA5E9',
-  },
-  {
-    num: '4',
-    title: 'White-Collar Recruitment',
-    desc: 'Focused search and selection for engineers, supervisors, managers, administrators, accountants, healthcare professionals and ICT specialists.',
-    icon: Search,
-    color: '#243B93',
-  },
-  {
-    num: '5',
-    title: 'Project Mobilisation',
-    desc: 'Recruitment planning and phased sourcing support aligned with project schedules, categories and required joining dates.',
-    icon: Truck,
-    color: '#E53935',
-  },
-  {
-    num: '6',
-    title: 'Candidate Screening and Shortlisting',
-    desc: 'Assessment of experience, skills, availability, salary acceptance, document status and suitability against agreed criteria.',
-    icon: CheckSquare,
-    color: '#0EA5E9',
-  },
-  {
-    num: '7',
-    title: 'Interview and Trade-Test Coordination',
-    desc: 'Organisation of online or in-person interviews, client recruitment drives, practical tests and technical assessments.',
-    icon: CalendarCheck,
-    color: '#243B93',
-  },
-  {
-    num: '8',
-    title: 'Visa & PRO Services Coordination',
-    desc: 'Coordinate documentation for employment visa applications, renewals and cancellations, as applicable.',
-    icon: FileCheck,
-    color: '#E53935',
-  },
-  {
-    num: '9',
-    title: 'Payroll & Salary Processing Coordination',
-    desc: 'Coordinate payroll inputs, salary processing and related employee records within the agreed scope.',
-    icon: BarChart3,
-    color: '#0EA5E9',
-  },
-  {
-    num: '10',
-    title: 'Manpower Supply & Temporary Staffing',
-    desc: 'Coordinate additional personnel for temporary staffing, project work and changing workforce requirements.',
-    icon: Users,
-    color: '#243B93',
-  },
-  {
-    num: '11',
-    title: 'Employee Onboarding & Offboarding Support',
-    desc: 'Assist with joining arrangements, employee documentation, handovers and exit coordination within the agreed scope.',
-    icon: Briefcase,
-    color: '#E53935',
-  },
-  {
-    num: '12',
-    title: 'Skills Assessment & Background Verification',
-    desc: 'Arrange role-related skill tests and background checks within the agreed scope and applicable requirements.',
-    icon: HeartHandshake,
-    color: '#0EA5E9',
-  },
+const recruitmentIcons = [
+  Globe2,
+  UserCheck,
+  HardHat,
+  Search,
+  Users,
+  Truck,
+  CheckSquare,
+  CalendarCheck,
 ];
+
+const hrSupportIcons = [FileCheck, BarChart3, Users, CalendarCheck, ShieldCheck];
 
 export default function Services() {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-100px' });
+  const inView = useInView(ref, { once: true, margin: '-80px' });
 
   return (
-    <section id="services" className="py-10 sm:py-14 bg-white" ref={ref}>
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="services" className="py-12 sm:py-16 bg-[#F8FAFC] border-b border-slate-200" ref={ref}>
+      <div className="w-full px-4 sm:px-6 lg:px-8 space-y-14">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
+          transition={{ duration: 0.45 }}
+          className="max-w-3xl"
         >
-          <span className="inline-block px-4 py-1.5 bg-[#243B93]/8 text-[#243B93] text-xs font-montserrat font-semibold tracking-widest uppercase rounded-full mb-4 border border-[#243B93]/20">
-            OUR SERVICES
-          </span>
-          <h2 className="font-montserrat font-extrabold text-[#0F172A] text-3xl sm:text-4xl lg:text-5xl mb-4">
+          <div className="text-xs font-montserrat font-bold tracking-[0.18em] uppercase text-[#243B93] mb-3">
+            Services / Recruitment Capabilities
+          </div>
+          <h2 className="font-montserrat font-extrabold text-[#0F172A] text-3xl sm:text-4xl tracking-tight mb-4">
             Comprehensive Recruitment and Workforce Solutions
           </h2>
-          <p className="text-[#64748B] text-base lg:text-lg max-w-3xl mx-auto font-inter leading-relaxed">
-            From local and overseas blue-collar and white-collar recruitment to coordinated HR support services, Dreams Global provides practical solutions built around your workforce requirements.
+          <p className="text-[#475569] text-base sm:text-lg font-inter leading-relaxed text-left">
+            We provide <strong>Overseas &amp; Local Recruitment</strong> for <strong>Blue-Collar &amp; White-Collar Roles</strong>, from individual vacancies to high-volume campaigns, aligned with the employer&apos;s workforce requirements. We also coordinate HR support services within the agreed scope.
           </p>
         </motion.div>
 
-        {/* 12 Service Cards Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-20">
-          {services.map((service, i) => {
-            const isBlue = i % 2 === 0;
-            const cardClass = isBlue
-              ? 'group bg-[#F8FAFC] border border-gray-100 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#243B93]/30 hover:shadow-[0_8px_30px_rgba(36,59,147,0.12)] flex flex-col justify-between'
-              : 'group bg-[#F8FAFC] border border-gray-100 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#E53935]/30 hover:shadow-[0_8px_30px_rgba(229,57,53,0.12)] flex flex-col justify-between';
-            
-            return (
-              <motion.div
-                key={service.title}
-                initial={{ opacity: 0, y: 20 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.4, delay: i * 0.04 }}
-                className={cardClass}
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div
-                      className="w-11 h-11 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-105"
-                      style={{ backgroundColor: `${service.color}14` }}
-                    >
-                      <service.icon size={20} style={{ color: service.color }} />
-                    </div>
-                    <span className="text-xs font-montserrat font-bold text-gray-300 group-hover:text-[#243B93] transition-colors">
-                      {service.num.padStart(2, '0')}
-                    </span>
-                  </div>
-                  <h3 className="font-montserrat font-bold text-[#0F172A] text-base mb-2 leading-snug">
-                    {service.title}
-                  </h3>
-                  <p className="text-[#64748B] text-xs sm:text-sm font-inter leading-relaxed">
-                    {service.desc}
-                  </p>
-                </div>
+        {/* Group 1: 8 Recruitment Service Cards */}
+        <div>
+          <div className="flex items-center justify-between gap-3 mb-6">
+            <div className="flex items-center gap-3">
+              <Briefcase size={18} className="text-[#243B93]" />
+              <h3 className="font-montserrat font-bold text-lg sm:text-xl text-[#0F172A]">
+                Overseas &amp; Local Recruitment
+              </h3>
+            </div>
+            <span className="sm:hidden text-[11px] font-montserrat font-bold text-[#243B93]">
+              Swipe &rarr;
+            </span>
+          </div>
+
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-3 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-5">
+            {RECRUITMENT_SERVICES_8.map((service, idx) => {
+              const Icon = recruitmentIcons[idx % recruitmentIcons.length];
+              return (
                 <div
-                  className="mt-4 h-0.5 w-8 rounded-full transition-all duration-300 group-hover:w-16"
-                  style={{ backgroundColor: service.color }}
-                />
-              </motion.div>
-            );
-          })}
+                  key={service.title}
+                  className="min-w-[80vw] sm:min-w-0 snap-start bg-white border border-slate-200 rounded-xl p-6 hover:border-[#243B93]/40 hover:shadow-sm transition-all flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="w-10 h-10 rounded-lg bg-[#243B93]/10 text-[#243B93] flex items-center justify-center">
+                        <Icon size={19} />
+                      </div>
+                      <span className="text-xs font-montserrat font-bold text-slate-400">
+                        0{idx + 1}
+                      </span>
+                    </div>
+                    <h4 className="font-montserrat font-bold text-[#0F172A] text-base mb-2">
+                      {service.title}
+                    </h4>
+                    <p className="text-[#475569] text-xs sm:text-sm font-inter leading-relaxed text-left">
+                      {service.desc}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Our Recruitment Process */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#243B93] rounded-3xl p-8 sm:p-12 text-white shadow-2xl"
-        >
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="inline-block px-4 py-1 bg-white/10 text-white/80 text-xs font-montserrat font-semibold tracking-widest uppercase rounded-full mb-3 border border-white/20">
-              METHODOLOGY
-            </span>
-            <h3 className="font-montserrat font-extrabold text-2xl sm:text-3xl text-white mb-3">
+        {/* Recruitment Advisory & Support Panel (Brochure Page 6) */}
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8">
+          <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-200">
+            <Compass size={19} className="text-[#243B93]" />
+            <h3 className="font-montserrat font-bold text-lg sm:text-xl text-[#0F172A]">
+              Recruitment Advisory &amp; Support
+            </h3>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
+            {RECRUITMENT_ADVISORY_5.map((item) => (
+              <div key={item.title} className="bg-[#F8FAFC] rounded-xl p-4 border border-slate-200/80">
+                <h4 className="font-montserrat font-bold text-[#0F172A] text-sm mb-2 leading-snug">
+                  {item.title}
+                </h4>
+                <p className="text-[#475569] text-xs font-inter leading-relaxed text-left">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Group 2: Coordinated HR Support (5 Exact Cards) */}
+        <div>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+            <div className="flex items-center gap-3">
+              <ShieldCheck size={18} className="text-[#C62828]" />
+              <h3 className="font-montserrat font-bold text-lg sm:text-xl text-[#0F172A]">
+                Coordinated HR Support
+              </h3>
+            </div>
+            <p className="text-xs sm:text-sm text-[#64748B] font-inter">{HR_SUPPORT_INTRO}</p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            {HR_SUPPORT_SERVICES.map((item, idx) => {
+              const Icon = hrSupportIcons[idx % hrSupportIcons.length];
+              return (
+                <div
+                  key={item.title}
+                  className="bg-white border border-slate-200 border-l-2 border-l-[#C62828] rounded-xl p-5 hover:shadow-sm transition-shadow"
+                >
+                  <div className="w-9 h-9 rounded-lg bg-[#E53935]/10 text-[#C62828] flex items-center justify-center mb-3.5">
+                    <Icon size={18} />
+                  </div>
+                  <h4 className="font-montserrat font-bold text-[#0F172A] text-sm mb-2 leading-snug">
+                    {item.title}
+                  </h4>
+                  <p className="text-[#475569] text-xs font-inter leading-relaxed text-left">
+                    {item.desc}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Group 3: 10-Step Recruitment Process */}
+        <div className="bg-[#0B1536] rounded-2xl p-7 sm:p-10 text-white">
+          <div className="max-w-2xl mb-8">
+            <div className="text-xs font-montserrat font-bold tracking-[0.18em] uppercase text-[#38BDF8] mb-2">
+              Recruitment Methodology
+            </div>
+            <h3 className="font-montserrat font-extrabold text-2xl sm:text-3xl text-white mb-2">
               How Recruitment Works
             </h3>
-            <p className="text-white/70 text-sm font-inter">
+            <p className="text-slate-300 text-sm font-inter">
               Clear coordination from the initial requirement to client feedback.
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {RECRUITMENT_PROCESS_STEPS.map((s, idx) => (
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-3.5 pb-3 -mx-3 px-3 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-5 sm:gap-4">
+            {RECRUITMENT_PROCESS_STEPS.map((s) => (
               <div
                 key={s.step}
-                className="bg-white/5 border border-white/10 rounded-2xl p-5 hover:bg-white/10 transition-colors duration-200 flex flex-col justify-between relative group"
+                className="min-w-[76vw] sm:min-w-0 snap-start bg-white/5 border border-white/10 rounded-xl p-5 flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="w-8 h-8 rounded-lg bg-[#0EA5E9] text-white font-montserrat font-extrabold text-xs flex items-center justify-center">
-                      {s.step.padStart(2, '0')}
-                    </span>
-                    {idx < RECRUITMENT_PROCESS_STEPS.length - 1 && (
-                      <ArrowRight size={14} className="text-white/30 hidden lg:block" />
-                    )}
+                  <div className="text-xs font-montserrat font-extrabold text-[#38BDF8] mb-2">
+                    {s.step.padStart(2, '0')}
                   </div>
-                  <h4 className="font-montserrat font-bold text-white text-sm mb-2">
+                  <h4 className="font-montserrat font-bold text-white text-sm mb-1.5 leading-snug">
                     {s.title}
                   </h4>
-                  <p className="text-white/65 text-xs font-inter leading-relaxed">
+                  <p className="text-slate-300 text-xs font-inter leading-relaxed text-left">
                     {s.desc}
                   </p>
                 </div>
               </div>
             ))}
           </div>
-          <p className="text-center text-white/60 text-xs font-inter mt-6">
-            {PROCESS_DISCLAIMER}
-          </p>
-        </motion.div>
 
+          <div className="mt-6 bg-slate-100 text-[#0F172A] border-l-4 border-[#243B93] rounded-r-lg px-4 py-3 text-xs font-inter italic">
+            {PROCESS_DISCLAIMER}
+          </div>
+        </div>
       </div>
     </section>
   );

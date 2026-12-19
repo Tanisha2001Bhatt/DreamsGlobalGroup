@@ -1,115 +1,176 @@
 import type { Metadata } from 'next';
-import { ArrowRight, ShieldCheck } from 'lucide-react';
+import { Award, ArrowRight, CheckCircle2, Globe2, ShieldCheck } from 'lucide-react';
 import {
+  DivisionHeader,
   DivisionAboutSection,
+  DivisionServicesSection,
+  DivisionIndustriesSection,
+  DivisionGlobalReachSection,
   DivisionCandidatesAndFAQSection,
   DivisionContactAndFooter,
-  DivisionHeader,
-  DivisionIndustriesSection,
-  DivisionServicesSection,
+  type DivisionConfig,
 } from '@/components/DivisionSharedSections';
 import { BRAND } from '@/lib/shared-content';
+import PageLoader from '@/components/PageLoader';
 
 export const metadata: Metadata = {
-  title: 'Dreams Global HR Consultancy | Recruitment & HR Support UAE',
+  title:
+    'Dreams Global HR Consultancy | Overseas & Local Recruitment and HR Support',
   description:
-    'UAE-based, ISO 9001:2015 certified Dreams Global HR Consultancy provides local and overseas blue-collar and white-collar recruitment and HR support.',
+    'UAE-based ISO 9001:2015 certified HR consultancy providing Overseas & Local Recruitment for Blue-Collar & White-Collar Roles and coordinated HR support.',
+  openGraph: {
+    title:
+      'Dreams Global HR Consultancy | Overseas & Local Recruitment and HR Support',
+    description:
+      'UAE-based ISO 9001:2015 certified HR consultancy providing Overseas & Local Recruitment for Blue-Collar & White-Collar Roles and coordinated HR support.',
+    url: 'https://dreamsglobalhr.com',
+    siteName: 'Dreams Global HR Consultancy',
+    locale: 'en_AE',
+    type: 'website',
+  },
 };
 
-const ACCENT = '#243B93';
+const HR_CONFIG: DivisionConfig = {
+  name: 'Dreams Global HR Consultancy',
+  shortName: 'HR Consultancy',
+  slug: '/hr-consultancy',
+  isIsoCertified: true,
+  sisterName: 'Dreams Global Recruitment Agency',
+  sisterHref: '/recruitment-agency',
+  accentColor: '#243B93',
+  accentHover: '#1B2D73',
+  badgeBg: 'rgba(36, 59, 147, 0.25)',
+  badgeText: '#93C5FD',
+  aboutIntro:
+    'Established in December 2018 in SAIF Zone, Sharjah, United Arab Emirates, Dreams Global HR Consultancy is an ISO 9001:2015 certified organisation supporting UAE and international employers with structured talent acquisition and HR advisory.',
+  aboutHighlights: [
+    {
+      title: 'ISO 9001:2015 Certified Quality Management',
+      detail:
+        'Independently certified quality management system for recruitment and HR consultancy operations.',
+    },
+    {
+      title: 'Established December 2018 (SAIF Zone, Sharjah)',
+      detail:
+        'Headquartered in the United Arab Emirates with coordinated international sourcing reach.',
+    },
+    {
+      title: 'Overseas & Local Recruitment',
+      detail:
+        'Structured hiring across Blue-Collar & White-Collar Roles from professional to unskilled levels.',
+    },
+    {
+      title: 'Coordinated HR Support Services',
+      detail:
+        'HR policy alignment, manpower planning, documentation guidance and onboarding coordination.',
+    },
+  ],
+  contactSummary:
+    'Connect with Dreams Global HR Consultancy in Sharjah, UAE to discuss Overseas & Local Recruitment or coordinated HR support services for your organisation.',
+};
 
 export default function HRConsultancyPage() {
   return (
-    <div id="top" className="min-h-screen bg-slate-50 text-slate-900 font-inter flex flex-col justify-between">
-      <DivisionHeader divisionTitle={BRAND.hrConsultancyName} accentColor={ACCENT} />
+    <div id="top" className="min-h-screen bg-white text-[#0B1536]">
+      <PageLoader title="Dreams Global HR Consultancy" />
+      <DivisionHeader config={HR_CONFIG} />
 
-      <main className="flex-1">
-        {/* Hero Banner */}
-        <section className="relative bg-slate-950 text-white overflow-hidden py-20 lg:py-24">
-          <div className="absolute inset-0 z-0">
+      <main>
+        {/* Hero Section */}
+        <section className="relative bg-[#0B1536] text-white overflow-hidden">
+          <div className="absolute inset-0 z-0 pointer-events-none">
             <img
-              src="https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=1920&q=80"
-              alt="Dreams Global HR Consultancy"
-              className="w-full h-full object-cover object-center"
+              src="/images/hr-consultancy-hero.jpg"
+              alt="Dreams Global HR Consultancy UAE and international workforce team"
+              className="w-full h-full object-cover object-top opacity-45"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/85 to-slate-950/30" />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/60" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0B1536] via-[#0B1536]/90 to-[#0B1536]/60" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0B1536] via-transparent to-[#0B1536]/50" />
           </div>
 
-          <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-[#243B93] text-white text-xs font-montserrat font-bold tracking-wider uppercase mb-6 shadow-sm">
-                <span>{BRAND.location}</span>
-                <span>•</span>
-                <span>ISO 9001:2015 Certified</span>
+          <div className="relative w-full px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+            <div className="max-w-4xl space-y-6">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-bold tracking-wider uppercase text-[#38BDF8]">
+                  <Globe2 className="w-3.5 h-3.5" />
+                  Dreams Global HR Consultancy
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#243B93] border border-white/20 text-xs font-bold text-white">
+                  <Award className="w-3.5 h-3.5 text-[#38BDF8]" />
+                  ISO 9001:2015 Certified
+                </span>
               </div>
 
-              <h1 className="font-montserrat font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mb-4 leading-tight">
-                Dreams Global <br />
-                <span className="text-[#38BDF8]">HR Consultancy</span>
+              <h1 className="font-montserrat text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
+                Based in the UAE.{' '}
+                <span className="text-[#38BDF8]">Connected Globally.</span>
               </h1>
 
-              <p className="text-[#38BDF8] font-montserrat font-bold text-sm sm:text-base mb-4">
-                Recruitment and HR support for UAE employers
+              <p className="text-lg sm:text-xl text-slate-200 font-medium leading-relaxed max-w-3xl">
+                We provide <strong className="text-white">Overseas &amp; Local Recruitment</strong>{' '}
+                for <strong className="text-white">Blue-Collar &amp; White-Collar Roles</strong>, covering professional, skilled, semi-skilled and unskilled personnel across 25 industry sectors, together with coordinated HR support services. We support UAE and other GCC employers and welcome enquiries from other international markets.
               </p>
 
-              <p className="text-slate-200 text-base sm:text-lg leading-relaxed mb-4 font-inter">
-                We provide local and overseas recruitment for blue-collar and white-collar roles, covering professional, skilled, semi-skilled and unskilled personnel. We also coordinate HR support services according to your requirements.
-              </p>
-
-              <p className="inline-flex items-center gap-2 text-emerald-300 text-sm font-montserrat font-semibold mb-8">
-                <ShieldCheck size={17} />
-                {BRAND.isoLine}
-              </p>
-
-              <div className="flex flex-wrap gap-4 items-center mb-8">
+              <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <a
                   href="#contact"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#243B93] text-white font-montserrat font-bold text-sm rounded-xl hover:bg-[#1a2d7a] transition-all shadow-md hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#C62828] hover:bg-[#A61F1F] text-white text-sm font-bold shadow-lg transition-colors"
                 >
                   Discuss Your Requirements
-                  <ArrowRight size={16} />
+                  <ArrowRight className="w-4 h-4" />
                 </a>
                 <a
-                  href="#hr-support"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 bg-white text-slate-900 font-montserrat font-bold text-sm rounded-xl hover:bg-slate-100 transition-all shadow-md"
+                  href="#recruitment"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white text-sm font-bold transition-colors"
                 >
                   View Services
                 </a>
               </div>
 
-              <div className="pt-4 border-t border-white/20 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-slate-200 font-montserrat font-semibold">
-                <span>UAE-Based</span>
-                <span className="text-[#38BDF8]">|</span>
-                <span>Local &amp; Overseas Recruitment</span>
-                <span className="text-[#38BDF8]">|</span>
-                <span>Blue-Collar &amp; White-Collar Roles</span>
-                <span className="text-[#38BDF8]">|</span>
-                <span>ISO 9001:2015 Certified</span>
+              {/* Verification Bar */}
+              <div className="pt-6 mt-6 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <div>
+                  <div className="text-2xl font-montserrat font-extrabold text-white">
+                    Since 2018
+                  </div>
+                  <div className="text-xs text-slate-300">SAIF Zone, Sharjah, UAE</div>
+                </div>
+                <div>
+                  <div className="text-2xl font-montserrat font-extrabold text-[#38BDF8]">
+                    ISO 9001:2015
+                  </div>
+                  <div className="text-xs text-slate-300">Certified Quality System</div>
+                </div>
+                <div>
+                  <div className="text-2xl font-montserrat font-extrabold text-white">
+                    25 Sectors
+                  </div>
+                  <div className="text-xs text-slate-300">Blue &amp; White-Collar Roles</div>
+                </div>
+                <div>
+                  <div className="text-2xl font-montserrat font-extrabold text-white">
+                    7 Markets
+                  </div>
+                  <div className="text-xs text-slate-300">Plus Local Recruitment</div>
+                </div>
+              </div>
+
+              <div className="p-3.5 rounded-xl bg-white/10 border-l-4 border-[#38BDF8] flex items-start gap-2.5">
+                <ShieldCheck className="w-4 h-4 text-[#38BDF8] shrink-0 mt-0.5" />
+                <p className="text-xs italic text-slate-200 leading-relaxed">
+                  {BRAND.isoLine}
+                </p>
               </div>
             </div>
           </div>
         </section>
 
-        <DivisionAboutSection
-          aboutParagraph="Dreams Global HR Consultancy is based in the United Arab Emirates and is part of Dreams Global Group. We work with employers to understand their staffing needs, source suitable candidates and coordinate recruitment and HR support within the agreed scope."
-          accentColor={ACCENT}
-        />
-
-        <DivisionServicesSection accentColor={ACCENT} />
-
-        <DivisionIndustriesSection accentColor={ACCENT} />
-
-        <DivisionCandidatesAndFAQSection accentColor={ACCENT} />
-
-        <DivisionContactAndFooter
-          divisionName={BRAND.hrConsultancyName}
-          sourcePage={BRAND.hrConsultancyName}
-          accentColor={ACCENT}
-          isIsoCertified
-          otherDivisionLabel={BRAND.recruitmentAgencyName}
-          otherDivisionHref="/recruitment-agency"
-        />
+        <DivisionAboutSection config={HR_CONFIG} />
+        <DivisionServicesSection config={HR_CONFIG} />
+        <DivisionIndustriesSection />
+        <DivisionGlobalReachSection />
+        <DivisionCandidatesAndFAQSection />
+        <DivisionContactAndFooter config={HR_CONFIG} />
       </main>
     </div>
   );

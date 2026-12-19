@@ -10,7 +10,7 @@
 
 Based in the United Arab Emirates, **Dreams Global Group** brings together two specialised businesses supporting UAE employers with recruitment and HR support services:
 
-1. **Dreams Global HR Consultancy** (`/hr-consultancy`) — *ISO 9001:2015 Certified*
+1. **Dreams Global HR Consultancy** (`/hr-consultancy`) - *ISO 9001:2015 Certified*
 2. **Dreams Global Recruitment Agency** (`/recruitment-agency`)
 
 Both divisions provide **local and overseas recruitment** for **blue-collar and white-collar roles**, covering professional, skilled, semi-skilled, and unskilled personnel, alongside coordinated HR support services.
@@ -20,10 +20,10 @@ Both divisions provide **local and overseas recruitment** for **blue-collar and 
 ## Services
 
 ### Recruitment Capabilities
-- **Local Recruitment** — Sourcing candidates already in the UAE.
-- **Overseas Recruitment** — Sourcing across international markets with documentation and joining coordination.
-- **Blue-Collar Recruitment** — Skilled tradespeople, technicians, operators, drivers, service staff, and helpers.
-- **White-Collar Recruitment** — Professionals, engineers, supervisors, managers, administrators, and specialists.
+- **Local Recruitment** - Sourcing candidates already in the UAE.
+- **Overseas Recruitment** - Sourcing across international markets with documentation and joining coordination.
+- **Blue-Collar Recruitment** - Skilled tradespeople, technicians, operators, drivers, service staff, and helpers.
+- **White-Collar Recruitment** - Professionals, engineers, supervisors, managers, administrators, and specialists.
 
 ### HR Support Services
 - **Visa & PRO Services Coordination**

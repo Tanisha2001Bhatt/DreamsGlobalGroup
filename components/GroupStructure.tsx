@@ -3,162 +3,153 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import Link from 'next/link';
-import { Users, Briefcase, ArrowRight, Building2 } from 'lucide-react';
+import { Users, Briefcase, ArrowRight, ShieldCheck, CheckCircle2, Download } from 'lucide-react';
+import { BRAND } from '@/lib/shared-content';
 
 export default function GroupStructure() {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: false, amount: 0.2 });
+  const inView = useInView(ref, { once: true, amount: 0.15 });
 
   return (
-    <section id="group-structure" className="py-10 sm:py-14 bg-[#F8FAFC]" ref={ref}>
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-
-        {/* Header - 100% PDF Copy */}
+    <section id="group-structure" className="py-12 sm:py-16 bg-[#F8FAFC] border-b border-slate-200" ref={ref}>
+      <div className="w-full px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-14"
+          initial={{ opacity: 0, y: 18 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.45 }}
+          className="max-w-3xl mx-auto text-center mb-12"
         >
-          <span className="inline-block px-4 py-1.5 bg-[#243B93]/8 text-[#243B93] text-xs font-montserrat font-bold tracking-widest uppercase rounded-full mb-4 border border-[#243B93]/20">
-            CORPORATE STRUCTURE
-          </span>
-          <h2 className="font-montserrat font-extrabold text-[#0F172A] text-3xl sm:text-4xl lg:text-5xl mb-4">
-            The Dreams Global Group
+          <div className="text-xs font-montserrat font-bold tracking-[0.18em] uppercase text-[#243B93] mb-3">
+            Corporate Structure
+          </div>
+          <h2 className="font-montserrat font-extrabold text-[#0F172A] text-3xl sm:text-4xl tracking-tight mb-4">
+            Dreams Global Group
           </h2>
-          <p className="text-[#64748B] text-base lg:text-lg max-w-3xl mx-auto font-inter leading-relaxed">
-            Based in the United Arab Emirates, our two businesses support employers across industries. We coordinate candidate sourcing, pre-selection and interviews, with documentation, deployment and follow-up support as applicable to each assignment.
+          <p className="text-[#475569] text-base sm:text-lg font-inter leading-relaxed">
+            Dreams Global Group is a UAE-based business umbrella bringing together companies with a shared commitment to integrity, service excellence and long-term relationships. Our current focus is recruitment and coordinated HR support, with a forward-looking approach that allows for future diversification.
           </p>
         </motion.div>
 
-        {/* Org Chart Structure - Symmetrical Tree Diagram */}
-        <div className="flex flex-col items-center w-full max-w-4xl mx-auto">
-
-          {/* Main Parent Group Card */}
+        {/* Two Operating Divisions */}
+        <div className="grid md:grid-cols-2 gap-6 lg:gap-8 max-w-5xl mx-auto">
+          {/* Division 1: HR Consultancy */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={inView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.96 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="w-full max-w-lg"
+            initial={{ opacity: 0, y: 16 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.45, delay: 0.1 }}
+            className="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-[#243B93] p-7 sm:p-8 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between"
           >
-            <div className="bg-gradient-to-br from-[#243B93] via-[#1a2d7a] to-[#0F172A] text-white rounded-3xl p-6 sm:p-7 text-center shadow-xl relative overflow-hidden border border-white/10">
-              <div className="relative z-10">
-                <div className="w-12 h-12 bg-white/15 rounded-2xl flex items-center justify-center mx-auto mb-3 border border-white/20 shadow-inner">
-                  <Building2 size={24} className="text-white" />
-                </div>
-                <h3 className="font-montserrat font-extrabold text-2xl sm:text-3xl mb-1 text-white">
-                  Dreams Global Group
-                </h3>
-                <p className="text-gray-200 text-xs sm:text-sm font-inter mb-4 max-w-md mx-auto font-medium">
-                  UAE-Based Recruitment and HR Solutions Group
-                </p>
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-white/15 border border-white/20 rounded-full text-[11px] font-montserrat font-bold text-white shadow-sm">
-                  Established in 2018 | United Arab Emirates
+            <div>
+              <div className="flex items-start justify-between gap-4 mb-5">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-11 h-11 rounded-lg bg-[#243B93]/10 text-[#243B93] flex items-center justify-center flex-shrink-0">
+                    <Briefcase size={20} />
+                  </div>
+                  <div>
+                    {/* <span className="text-[11px] font-montserrat font-bold uppercase tracking-wider text-slate-400">
+                      Company 01
+                    </span> */}
+                    <h3 className="font-montserrat font-extrabold text-[#0F172A] text-xl leading-snug">
+                      Dreams Global HR Consultancy
+                    </h3>
+                  </div>
                 </div>
               </div>
+
+              <p className="text-[#475569] text-sm font-inter leading-relaxed mb-5">
+                Established in December 2018 in SAIF Zone, Sharjah, Dreams Global HR Consultancy provides <strong>Overseas &amp; Local Recruitment</strong> for <strong>Blue-Collar &amp; White-Collar Roles</strong>, together with coordinated HR support services. <strong>Dreams Global HR Consultancy is ISO 9001:2015 certified.</strong>
+              </p>
+
+              <ul className="space-y-2 mb-6 text-xs sm:text-sm text-[#334155] font-inter">
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 size={15} className="text-[#243B93] flex-shrink-0" />
+                  <span><strong>Overseas &amp; Local Recruitment</strong> for <strong>Blue-Collar &amp; White-Collar Roles</strong></span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 size={15} className="text-[#243B93] flex-shrink-0" />
+                  <span>Coordinated HR support services</span>
+                </li>
+                <li className="flex items-center gap-2 font-semibold text-emerald-700">
+                  <ShieldCheck size={15} className="text-emerald-600 flex-shrink-0" />
+                  <span>Dreams Global HR Consultancy is ISO 9001:2015 certified</span>
+                </li>
+              </ul>
             </div>
+
+            <Link
+              href="/hr-consultancy"
+              className="inline-flex items-center justify-center gap-2 w-full py-3 px-5 bg-[#243B93] text-white font-montserrat font-bold text-xs sm:text-sm rounded-lg hover:bg-[#1a2d7a] transition-colors"
+            >
+              Visit HR Consultancy
+              <ArrowRight size={15} />
+            </Link>
           </motion.div>
 
-          {/* Connector Lines */}
-          <div className="hidden md:flex flex-col items-center w-full">
-            <div className="w-0.5 h-7 bg-[#243B93]/30" />
-            
-            <div className="w-1/2 flex items-center relative">
-              <div className="w-full h-0.5 bg-[#243B93]/30" />
-              <div className="w-2.5 h-2.5 rounded-full bg-[#243B93] border-2 border-white shadow-sm absolute left-1/2 -translate-x-1/2" />
-            </div>
-            
-            <div className="w-1/2 flex justify-between">
-              <div className="w-0.5 h-7 bg-[#243B93]/30" />
-              <div className="w-0.5 h-7 bg-[#243B93]/30" />
-            </div>
-          </div>
-          <div className="md:hidden w-0.5 h-6 bg-[#243B93]/30 mx-auto" />
-
-          {/* 2 Company Division Cards */}
-          <div className="grid md:grid-cols-2 gap-6 lg:gap-8 w-full">
-
-            {/* Company Card 1 */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="flex"
-            >
-              <div className="group bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 w-full flex flex-col justify-between relative overflow-hidden">
-
-                <div>
-                  {/* Card Header Row (Icon + Title Side-by-Side) */}
-                  <div className="flex items-center gap-3.5 mb-4">
-                    <div className="w-12 h-12 bg-[#243B93]/8 border border-[#243B93]/20 rounded-2xl flex items-center justify-center text-[#243B93] flex-shrink-0">
-                      <Briefcase size={22} />
-                    </div>
-                    <div>
-                      <h3 className="font-montserrat font-extrabold text-[#0F172A] text-lg sm:text-xl group-hover:text-[#243B93] transition-colors leading-snug">
-                        Dreams Global HR Consultancy
-                      </h3>
-                      <div className="text-[#243B93] text-xs font-montserrat font-bold mt-0.5">
-                        Local &amp; Overseas Recruitment · HR Support Services · ISO 9001:2015
-                      </div>
-                    </div>
+          {/* Division 2: Recruitment Agency */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.45, delay: 0.16 }}
+            className="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-[#C62828] p-7 sm:p-8 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between"
+          >
+            <div>
+              <div className="flex items-start justify-between gap-4 mb-5">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-11 h-11 rounded-lg bg-[#E53935]/10 text-[#C62828] flex items-center justify-center flex-shrink-0">
+                    <Users size={20} />
                   </div>
-
-                  <p className="text-[#64748B] text-xs sm:text-sm font-inter leading-relaxed mb-6 font-normal">
-                    Local and overseas recruitment for blue-collar and white-collar roles, together with HR support services. Dreams Global HR Consultancy is ISO 9001:2015 certified.
-                  </p>
-                </div>
-
-                <Link
-                  href="/hr-consultancy"
-                  className="inline-flex items-center justify-center gap-2 w-full py-3.5 px-5 bg-[#243B93] text-white font-montserrat font-extrabold text-xs sm:text-sm rounded-xl hover:bg-[#1a2d7a] transition-all duration-200 shadow-md group-hover:shadow-lg mt-auto"
-                >
-                  Visit HR Consultancy
-                  <ArrowRight size={15} />
-                </Link>
-              </div>
-            </motion.div>
-
-            {/* Company Card 2 */}
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: 20 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="flex"
-            >
-              <div className="group bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 w-full flex flex-col justify-between relative overflow-hidden">
-
-                <div>
-                  {/* Card Header Row (Icon + Title Side-by-Side) */}
-                  <div className="flex items-center gap-3.5 mb-4">
-                    <div className="w-12 h-12 bg-[#E53935]/8 border border-[#E53935]/20 rounded-2xl flex items-center justify-center text-[#E53935] flex-shrink-0">
-                      <Users size={22} />
-                    </div>
-                    <div>
-                      <h3 className="font-montserrat font-extrabold text-[#0F172A] text-lg sm:text-xl group-hover:text-[#E53935] transition-colors leading-snug">
-                        Dreams Global Recruitment Agency
-                      </h3>
-                      <div className="text-[#E53935] text-xs font-montserrat font-bold mt-0.5">
-                        Local &amp; Overseas Recruitment · HR Support Services
-                      </div>
-                    </div>
+                  <div>
+                    {/* <span className="text-[11px] font-montserrat font-bold uppercase tracking-wider text-slate-400">
+                      Company 02
+                    </span> */}
+                    <h3 className="font-montserrat font-extrabold text-[#0F172A] text-xl leading-snug">
+                      Dreams Global Recruitment Agency
+                    </h3>
                   </div>
-
-                  <p className="text-[#64748B] text-xs sm:text-sm font-inter leading-relaxed mb-6 font-normal">
-                    Local and overseas recruitment for blue-collar and white-collar roles, together with HR support services across professional, skilled, semi-skilled and unskilled personnel.
-                  </p>
                 </div>
-
-                <Link
-                  href="/recruitment-agency"
-                  className="inline-flex items-center justify-center gap-2 w-full py-3.5 px-5 bg-[#E53935] text-white font-montserrat font-extrabold text-xs sm:text-sm rounded-xl hover:bg-[#c62828] transition-all duration-200 shadow-md group-hover:shadow-lg mt-auto"
-                >
-                  Visit Recruitment Agency
-                  <ArrowRight size={15} />
-                </Link>
               </div>
-            </motion.div>
 
-          </div>
+              <p className="text-[#475569] text-sm font-inter leading-relaxed mb-5">
+                Dreams Global Recruitment Agency provides <strong>Overseas &amp; Local Recruitment</strong> for <strong>Blue-Collar &amp; White-Collar Roles</strong> and covering professional, skilled, semi-skilled and unskilled personnel, together with coordinated HR support services.
+              </p>
+
+              <ul className="space-y-2 mb-6 text-xs sm:text-sm text-[#334155] font-inter">
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 size={15} className="text-[#C62828] flex-shrink-0" />
+                  <span>Individual vacancies &amp; bulk recruitment campaigns</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 size={15} className="text-[#C62828] flex-shrink-0" />
+                  <span>Seven overseas sourcing markets &amp; UAE-based talent pool</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 size={15} className="text-[#C62828] flex-shrink-0" />
+                  <span>Documentation, mobilisation &amp; coordinated HR support</span>
+                </li>
+              </ul>
+            </div>
+
+            <Link
+              href="/recruitment-agency"
+              className="inline-flex items-center justify-center gap-2 w-full py-3 px-5 bg-[#C62828] text-white font-montserrat font-bold text-xs sm:text-sm rounded-lg hover:bg-[#a91f1f] transition-colors"
+            >
+              Visit Recruitment Agency
+              <ArrowRight size={15} />
+            </Link>
+          </motion.div>
+        </div>
+
+        {/* Company Profile PDF Download */}
+        <div className="mt-10 text-center">
+          <a
+            href={BRAND.brochurePdfHref}
+            download="Dreams-Global-Company-Profile.pdf"
+            className="inline-flex items-center gap-2.5 px-6 py-3 bg-white border border-slate-300 text-[#0F172A] font-montserrat font-bold text-xs sm:text-sm rounded-lg hover:border-[#243B93] hover:text-[#243B93] transition-colors shadow-xs"
+          >
+            <Download size={16} />
+            Download Company Profile (PDF)
+          </a>
         </div>
       </div>
     </section>

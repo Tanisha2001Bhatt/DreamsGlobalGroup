@@ -4,3 +4,27 @@
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
+
+[[redirects]]
+  from = "https://dreamsglobalhr.com/*"
+  to = "https://dreamsglobalgroup.com/hr-consultancy"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dreamsglobalhr.com/*"
+  to = "https://dreamsglobalgroup.com/hr-consultancy"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dreamsglobalrecruitment.com/*"
+  to = "https://dreamsglobalgroup.com/recruitment-agency"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dreamsglobalrecruitment.com/*"
+  to = "https://dreamsglobalgroup.com/recruitment-agency"
+  status = 301
+  force = true

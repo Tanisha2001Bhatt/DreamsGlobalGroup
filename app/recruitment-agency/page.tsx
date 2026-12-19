@@ -1,109 +1,173 @@
 import type { Metadata } from 'next';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Globe2, ShieldCheck, Users } from 'lucide-react';
 import {
+  DivisionHeader,
   DivisionAboutSection,
+  DivisionServicesSection,
+  DivisionIndustriesSection,
+  DivisionGlobalReachSection,
   DivisionCandidatesAndFAQSection,
   DivisionContactAndFooter,
-  DivisionHeader,
-  DivisionIndustriesSection,
-  DivisionServicesSection,
+  type DivisionConfig,
 } from '@/components/DivisionSharedSections';
-import { BRAND } from '@/lib/shared-content';
+import PageLoader from '@/components/PageLoader';
 
 export const metadata: Metadata = {
-  title: 'Dreams Global Recruitment Agency | Local & Overseas Recruitment UAE',
+  title: 'Dreams Global Recruitment Agency | Overseas & Local Recruitment',
   description:
-    'UAE-based recruitment agency providing local and overseas blue-collar and white-collar recruitment and HR support across 25 industry sectors.',
+    'UAE-based recruitment agency providing Overseas & Local Recruitment for Blue-Collar & White-Collar Roles across 25 industry sectors, with coordinated HR support.',
+  openGraph: {
+    title: 'Dreams Global Recruitment Agency | Overseas & Local Recruitment',
+    description:
+      'UAE-based recruitment agency providing Overseas & Local Recruitment for Blue-Collar & White-Collar Roles across 25 industry sectors, with coordinated HR support.',
+    url: 'https://dreamsglobalrecruitment.com',
+    siteName: 'Dreams Global Recruitment Agency',
+    locale: 'en_AE',
+    type: 'website',
+  },
 };
 
-const ACCENT = '#E53935';
+const RECRUITMENT_CONFIG: DivisionConfig = {
+  name: 'Dreams Global Recruitment Agency',
+  shortName: 'Recruitment Agency',
+  slug: '/recruitment-agency',
+  isIsoCertified: false,
+  sisterName: 'Dreams Global HR Consultancy',
+  sisterHref: '/hr-consultancy',
+  accentColor: '#C62828',
+  accentHover: '#A61F1F',
+  badgeBg: 'rgba(198, 40, 40, 0.25)',
+  badgeText: '#FCA5A5',
+  aboutIntro:
+    'Dreams Global Recruitment Agency is a dedicated UAE recruitment entity focused on employer-aligned talent sourcing, bulk workforce mobilisation and structured candidate screening across international and local markets.',
+  aboutHighlights: [
+    {
+      title: 'Overseas & Local Recruitment',
+      detail:
+        'Targeted sourcing across India, Pakistan, Nepal, Bangladesh, Sri Lanka, Uganda and Ghana alongside Local Recruitment in the UAE.',
+    },
+    {
+      title: 'Blue-Collar & White-Collar Roles',
+      detail:
+        'Professional, skilled, semi-skilled and unskilled personnel tailored to project and operational mandates.',
+    },
+    {
+      title: 'Candidate Screening & Shortlisting',
+      detail:
+        'Review of qualifications, skills, experience, availability, employment terms and relevant documents against agreed criteria.',
+    },
+    {
+      title: 'Coordinated HR Support Services',
+      detail:
+        'Workforce planning, onboarding support and HR process coordination aligned with employer requirements.',
+    },
+  ],
+  contactSummary:
+    'Connect with Dreams Global Recruitment Agency in the UAE to discuss Overseas & Local Recruitment, bulk mobilisation, or coordinated HR support requirements.',
+};
 
 export default function RecruitmentAgencyPage() {
   return (
-    <div id="top" className="min-h-screen bg-slate-50 text-slate-900 font-inter flex flex-col justify-between">
-      <DivisionHeader divisionTitle={BRAND.recruitmentAgencyName} accentColor={ACCENT} />
+    <div id="top" className="min-h-screen bg-white text-[#0B1536]">
+      <PageLoader title="Dreams Global Recruitment Agency" />
+      <DivisionHeader config={RECRUITMENT_CONFIG} />
 
-      <main className="flex-1">
-        {/* Hero Banner */}
-        <section className="relative bg-slate-950 text-white overflow-hidden py-20 lg:py-24">
-          <div className="absolute inset-0 z-0">
+      <main>
+        {/* Hero Section */}
+        <section className="relative bg-[#0B1536] text-white overflow-hidden">
+          <div className="absolute inset-0 z-0 pointer-events-none">
             <img
-              src="https://images.pexels.com/photos/1216589/pexels-photo-1216589.jpeg?auto=compress&cs=tinysrgb&w=1920&q=80"
-              alt="Dreams Global Recruitment Agency"
-              className="w-full h-full object-cover object-center"
+              src="/images/recruitment-agency-hero.jpg"
+              alt="Dreams Global Recruitment Agency construction and skilled workforce"
+              className="w-full h-full object-cover object-top opacity-45"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/85 to-slate-950/30" />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/60" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0B1536] via-[#0B1536]/90 to-[#0B1536]/60" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0B1536] via-transparent to-[#0B1536]/50" />
           </div>
 
-          <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-[#E53935] text-white text-xs font-montserrat font-bold tracking-wider uppercase mb-6 shadow-sm">
-                <span>{BRAND.location}</span>
-                <span>•</span>
-                <span>Local &amp; Overseas Recruitment</span>
+          <div className="relative w-full px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+            <div className="max-w-4xl space-y-6">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-bold tracking-wider uppercase text-[#38BDF8]">
+                  <Users className="w-3.5 h-3.5" />
+                  Dreams Global Recruitment Agency
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#C62828]/80 border border-white/20 text-xs font-bold text-white">
+                  <Globe2 className="w-3.5 h-3.5" />
+                  UAE &amp; International Sourcing
+                </span>
               </div>
 
-              <h1 className="font-montserrat font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mb-4 leading-tight">
-                Dreams Global <br />
-                <span className="text-[#F87171]">Recruitment Agency</span>
+              <h1 className="font-montserrat text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
+                Based in the UAE.{' '}
+                <span className="text-[#38BDF8]">Connected Globally.</span>
               </h1>
 
-              <p className="text-[#38BDF8] font-montserrat font-bold text-sm sm:text-base mb-4">
-                Recruitment and HR support for UAE employers
+              <p className="text-lg sm:text-xl text-slate-200 font-medium leading-relaxed max-w-3xl">
+                We provide <strong className="text-white">Overseas &amp; Local Recruitment</strong>{' '}
+                for <strong className="text-white">Blue-Collar &amp; White-Collar Roles</strong>, covering professional, skilled, semi-skilled and unskilled personnel across 25 industry sectors, together with coordinated HR support services. We support UAE and other GCC employers and welcome enquiries from other international markets.
               </p>
 
-              <p className="text-slate-200 text-base sm:text-lg leading-relaxed mb-8 font-inter">
-                We provide local and overseas recruitment for blue-collar and white-collar roles, covering professional, skilled, semi-skilled and unskilled personnel. We also coordinate HR support services according to your requirements.
-              </p>
-
-              <div className="flex flex-wrap gap-4 items-center mb-8">
+              <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <a
                   href="#contact"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#E53935] text-white font-montserrat font-bold text-sm rounded-xl hover:bg-[#c62828] transition-all shadow-md hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#C62828] hover:bg-[#A61F1F] text-white text-sm font-bold shadow-lg transition-colors"
                 >
                   Discuss Your Requirements
-                  <ArrowRight size={16} />
+                  <ArrowRight className="w-4 h-4" />
                 </a>
                 <a
-                  href="#hr-support"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 bg-white text-slate-900 font-montserrat font-bold text-sm rounded-xl hover:bg-slate-100 transition-all shadow-md"
+                  href="#recruitment"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white text-sm font-bold transition-colors"
                 >
                   View Services
                 </a>
               </div>
 
-              <div className="pt-4 border-t border-white/20 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-slate-200 font-montserrat font-semibold">
-                <span>UAE-Based</span>
-                <span className="text-[#F87171]">|</span>
-                <span>Local &amp; Overseas Recruitment</span>
-                <span className="text-[#F87171]">|</span>
-                <span>Blue-Collar &amp; White-Collar Roles</span>
-                <span className="text-[#F87171]">|</span>
-                <span>HR Support Services</span>
+              {/* Verification Bar */}
+              <div className="pt-6 mt-6 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <div>
+                  <div className="text-2xl font-montserrat font-extrabold text-white">
+                    UAE Based
+                  </div>
+                  <div className="text-xs text-slate-300">United Arab Emirates</div>
+                </div>
+                <div>
+                  <div className="text-2xl font-montserrat font-extrabold text-[#38BDF8]">
+                    25 Sectors
+                  </div>
+                  <div className="text-xs text-slate-300">Blue &amp; White-Collar Roles</div>
+                </div>
+                <div>
+                  <div className="text-2xl font-montserrat font-extrabold text-white">
+                    7 Markets
+                  </div>
+                  <div className="text-xs text-slate-300">Plus Local Recruitment</div>
+                </div>
+                <div>
+                  <div className="text-2xl font-montserrat font-extrabold text-white">
+                    10-Step
+                  </div>
+                  <div className="text-xs text-slate-300">Mobilisation Process</div>
+                </div>
+              </div>
+
+              <div className="p-3.5 rounded-xl bg-white/10 border-l-4 border-[#38BDF8] flex items-start gap-2.5">
+                <ShieldCheck className="w-4 h-4 text-[#38BDF8] shrink-0 mt-0.5" />
+                <p className="text-xs italic text-slate-200 leading-relaxed">
+                  Operating within Dreams Global Group alongside sister entity Dreams Global HR Consultancy to support UAE and international employers.
+                </p>
               </div>
             </div>
           </div>
         </section>
 
-        <DivisionAboutSection
-          aboutParagraph="Dreams Global Recruitment Agency is based in the United Arab Emirates and is part of Dreams Global Group. We work with employers and sourcing partners to find candidates whose skills, experience and availability suit the role. We support individual vacancies and larger recruitment campaigns, with HR support coordination as agreed."
-          accentColor={ACCENT}
-        />
-
-        <DivisionServicesSection accentColor={ACCENT} />
-
-        <DivisionIndustriesSection accentColor={ACCENT} />
-
-        <DivisionCandidatesAndFAQSection accentColor={ACCENT} />
-
-        <DivisionContactAndFooter
-          divisionName={BRAND.recruitmentAgencyName}
-          sourcePage={BRAND.recruitmentAgencyName}
-          accentColor={ACCENT}
-          otherDivisionLabel={BRAND.hrConsultancyName}
-          otherDivisionHref="/hr-consultancy"
-        />
+        <DivisionAboutSection config={RECRUITMENT_CONFIG} />
+        <DivisionServicesSection config={RECRUITMENT_CONFIG} />
+        <DivisionIndustriesSection />
+        <DivisionGlobalReachSection />
+        <DivisionCandidatesAndFAQSection />
+        <DivisionContactAndFooter config={RECRUITMENT_CONFIG} />
       </main>
     </div>
   );

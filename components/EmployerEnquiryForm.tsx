@@ -14,28 +14,40 @@ import {
 } from 'lucide-react';
 import {
   FORM_CONFIRMATION_MESSAGE,
+  FORM_INDUSTRIES_OPTIONS,
   FORM_SERVICES_OPTIONS,
   FORM_SOURCING_OPTIONS,
-  INDUSTRIES_25,
 } from '@/lib/shared-content';
 
 export const COUNTRY_CODES = [
-  { dial: '+971', name: 'UAE', iso: 'ae', min: 7, max: 9 },
-  { dial: '+91', name: 'India', iso: 'in', min: 10, max: 10 },
-  { dial: '+977', name: 'Nepal', iso: 'np', min: 9, max: 10 },
-  { dial: '+92', name: 'Pakistan', iso: 'pk', min: 10, max: 10 },
-  { dial: '+880', name: 'Bangladesh', iso: 'bd', min: 10, max: 10 },
-  { dial: '+94', name: 'Sri Lanka', iso: 'lk', min: 9, max: 9 },
-  { dial: '+256', name: 'Uganda', iso: 'ug', min: 9, max: 9 },
-  { dial: '+233', name: 'Ghana', iso: 'gh', min: 9, max: 9 },
-  { dial: '+966', name: 'Saudi Arabia', iso: 'sa', min: 9, max: 9 },
-  { dial: '+974', name: 'Qatar', iso: 'qa', min: 8, max: 8 },
-  { dial: '+965', name: 'Kuwait', iso: 'kw', min: 8, max: 8 },
-  { dial: '+973', name: 'Bahrain', iso: 'bh', min: 8, max: 8 },
-  { dial: '+968', name: 'Oman', iso: 'om', min: 8, max: 8 },
+  { dial: '+971', name: 'UAE', min: 7, max: 9 },
+  { dial: '+966', name: 'Saudi Arabia', min: 9, max: 9 },
+  { dial: '+968', name: 'Oman', min: 8, max: 8 },
+  { dial: '+974', name: 'Qatar', min: 8, max: 8 },
+  { dial: '+973', name: 'Bahrain', min: 8, max: 8 },
+  { dial: '+965', name: 'Kuwait', min: 8, max: 8 },
+  { dial: '+91', name: 'India', min: 10, max: 10 },
+  { dial: '+977', name: 'Nepal', min: 9, max: 10 },
+  { dial: '+92', name: 'Pakistan', min: 10, max: 10 },
+  { dial: '+880', name: 'Bangladesh', min: 10, max: 10 },
+  { dial: '+94', name: 'Sri Lanka', min: 9, max: 9 },
+  { dial: '+256', name: 'Uganda', min: 9, max: 9 },
+  { dial: '+233', name: 'Ghana', min: 9, max: 9 },
+  { dial: '+44', name: 'United Kingdom', min: 10, max: 10 },
+  { dial: '+49', name: 'Germany', min: 10, max: 11 },
+  { dial: '+40', name: 'Romania', min: 9, max: 9 },
+  { dial: '+48', name: 'Poland', min: 9, max: 9 },
+  { dial: '+7', name: 'Russia', min: 10, max: 10 },
+  { dial: '+60', name: 'Malaysia', min: 9, max: 10 },
+  { dial: '+65', name: 'Singapore', min: 8, max: 8 },
+  { dial: '+81', name: 'Japan', min: 10, max: 10 },
+  { dial: '+82', name: 'South Korea', min: 9, max: 10 },
+  { dial: '+61', name: 'Australia', min: 9, max: 9 },
+  { dial: '+64', name: 'New Zealand', min: 8, max: 10 },
+  { dial: '+1', name: 'USA / Canada', min: 10, max: 10 },
 ];
 
-const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB (safe within Netlify ~6 MB function limit)
+const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024;
 const ALLOWED_EXTENSIONS = ['.pdf', '.doc', '.docx', '.xls', '.xlsx'];
 const ALLOWED_MIME_TYPES = new Set([
   'application/pdf',
@@ -57,8 +69,7 @@ function isValidEmailFormat(email: string): boolean {
 
 function validateAttachment(selectedFile: File): string {
   const lower = selectedFile.name.toLowerCase();
-  const hasValidExt = ALLOWED_EXTENSIONS.some((ext) => lower.endsWith(ext));
-  if (!hasValidExt) {
+  if (!ALLOWED_EXTENSIONS.some((ext) => lower.endsWith(ext))) {
     return 'Invalid file format. Please attach a PDF, DOC, DOCX, XLS, or XLSX file.';
   }
   if (selectedFile.type && !ALLOWED_MIME_TYPES.has(selectedFile.type)) {
@@ -118,7 +129,12 @@ function FormDropdown({
   allowClear?: boolean;
 }) {
   const [open, setOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
   const containerRef = useRef<HTMLDivElement | null>(null);
+
+  const allItems: DropdownOption[] = allowClear
+    ? [{ value: '', label: placeholder }, ...options]
+    : options;
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -137,13 +153,48 @@ function FormDropdown({
     };
   }, []);
 
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (!open) {
+        setOpen(true);
+        const currentIdx = allItems.findIndex((item) => item.value === value);
+        setActiveIndex(currentIdx >= 0 ? currentIdx : 0);
+      } else {
+        setActiveIndex((prev) => (prev + 1) % allItems.length);
+      }
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (!open) {
+        setOpen(true);
+        setActiveIndex(allItems.length - 1);
+      } else {
+        setActiveIndex((prev) => (prev - 1 + allItems.length) % allItems.length);
+      }
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      if (open && activeIndex >= 0 && activeIndex < allItems.length) {
+        e.preventDefault();
+        onChange(allItems[activeIndex].value);
+        setOpen(false);
+      }
+    } else if (e.key === 'Escape' && open) {
+      e.preventDefault();
+      setOpen(false);
+    }
+  };
+
   const selectedOption = options.find((opt) => opt.value === value);
 
   return (
     <div ref={containerRef} className="relative">
       <button
         type="button"
-        onClick={() => setOpen((prev) => !prev)}
+        onClick={() => {
+          setOpen((prev) => !prev);
+          const currentIdx = allItems.findIndex((item) => item.value === value);
+          setActiveIndex(currentIdx >= 0 ? currentIdx : 0);
+        }}
+        onKeyDown={handleKeyDown}
         aria-expanded={open}
         aria-haspopup="listbox"
         aria-label={ariaLabel}
@@ -166,42 +217,141 @@ function FormDropdown({
           role="listbox"
           className={`absolute left-0 right-0 top-full mt-1.5 z-40 max-h-60 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-xl py-1 ${menuClassName}`}
         >
-          {allowClear && (
-            <li>
-              <button
-                type="button"
-                onClick={() => {
-                  onChange('');
-                  setOpen(false);
-                }}
-                className="w-full px-3.5 py-2 text-left text-xs sm:text-sm font-inter text-slate-400 hover:bg-slate-50"
-              >
-                {placeholder}
-              </button>
-            </li>
-          )}
-          {options.map((opt) => {
+          {allItems.map((opt, idx) => {
             const isSelected = opt.value === value;
+            const isFocused = idx === activeIndex;
+            const isPlaceholderItem = allowClear && idx === 0;
             return (
-              <li key={opt.value}>
+              <li key={opt.value || '__clear__'}>
                 <button
                   type="button"
                   role="option"
                   aria-selected={isSelected}
+                  onMouseEnter={() => setActiveIndex(idx)}
                   onClick={() => {
                     onChange(opt.value);
                     setOpen(false);
                   }}
                   style={
-                    isSelected
+                    isSelected && !isPlaceholderItem
                       ? { backgroundColor: `${accentColor}15`, color: accentColor }
+                      : undefined
+                  }
+                  className={`w-full px-3.5 py-2 text-left text-xs sm:text-sm font-inter flex items-center justify-between gap-2 transition-colors ${
+                    isPlaceholderItem
+                      ? 'text-slate-400 hover:bg-slate-50'
+                      : isSelected
+                      ? 'font-semibold'
+                      : isFocused
+                      ? 'bg-slate-100 text-[#0F172A]'
+                      : 'text-[#0F172A] hover:bg-slate-50'
+                  }`}
+                >
+                  <span className="truncate">{opt.label}</span>
+                  {isSelected && !isPlaceholderItem && (
+                    <Check size={14} style={{ color: accentColor }} className="flex-shrink-0" />
+                  )}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+function MultiServiceDropdown({
+  selected,
+  onChange,
+  accentColor = '#243B93',
+}: {
+  selected: string[];
+  onChange: (next: string[]) => void;
+  accentColor?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, []);
+
+  const toggle = (item: string) => {
+    if (selected.includes(item)) {
+      onChange(selected.filter((s) => s !== item));
+    } else {
+      onChange([...selected, item]);
+    }
+  };
+
+  const displayLabel =
+    selected.length === 0
+      ? 'Select one or more services'
+      : selected.length === 1
+      ? selected[0]
+      : `${selected.length} services selected`;
+
+  return (
+    <div ref={containerRef} className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen((prev) => !prev)}
+        aria-expanded={open}
+        aria-haspopup="listbox"
+        aria-label="Role or Service Required"
+        className={`${inputCls()} flex items-center justify-between gap-2 text-left`}
+      >
+        <span className={selected.length > 0 ? 'text-[#0F172A] truncate' : 'text-gray-400 truncate'}>
+          {displayLabel}
+        </span>
+        <ChevronDown
+          size={16}
+          style={open ? { color: accentColor } : undefined}
+          className={`text-slate-400 flex-shrink-0 transition-transform duration-150 ${
+            open ? 'rotate-180' : ''
+          }`}
+        />
+      </button>
+
+      {open && (
+        <ul
+          role="listbox"
+          aria-multiselectable="true"
+          className="absolute left-0 right-0 top-full mt-1.5 z-40 max-h-64 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-xl py-1"
+        >
+          {FORM_SERVICES_OPTIONS.map((opt) => {
+            const isSelected = selected.includes(opt);
+            return (
+              <li key={opt}>
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected={isSelected}
+                  onClick={() => toggle(opt)}
+                  style={
+                    isSelected
+                      ? { backgroundColor: `${accentColor}12`, color: accentColor }
                       : undefined
                   }
                   className={`w-full px-3.5 py-2 text-left text-xs sm:text-sm font-inter flex items-center justify-between gap-2 transition-colors ${
                     isSelected ? 'font-semibold' : 'text-[#0F172A] hover:bg-slate-50'
                   }`}
                 >
-                  <span className="truncate">{opt.label}</span>
+                  <span className="truncate">{opt}</span>
                   {isSelected && (
                     <Check size={14} style={{ color: accentColor }} className="flex-shrink-0" />
                   )}
@@ -232,15 +382,16 @@ export default function EmployerEnquiryForm({
   const [fileError, setFileError] = useState('');
   const [countryCode, setCountryCode] = useState(COUNTRY_CODES[0]);
   const [file, setFile] = useState<File | null>(null);
-  const [companyWebsite, setCompanyWebsite] = useState(''); // Honeypot
+  const [companyWebsite, setCompanyWebsite] = useState('');
+  const [selectedServices, setSelectedServices] = useState<string[]>([]);
+  const [otherServiceText, setOtherServiceText] = useState('');
+  const [privacyConsent, setPrivacyConsent] = useState(false);
 
   const [form, setForm] = useState({
     companyName: '',
     fullName: '',
-    designation: '',
     businessEmail: '',
     phoneDigits: '',
-    serviceRequired: '',
     vacancies: '',
     projectLocation: '',
     employmentPackage: '',
@@ -268,7 +419,9 @@ export default function EmployerEnquiryForm({
       case 'fullName':
         if (trimmed.length < 2) return 'Contact person name is required.';
         if (trimmed.length > 100) return 'Contact person name cannot exceed 100 characters.';
-        if (!/[A-Za-z\u00C0-\u024F\u0600-\u06FF]{2,}/.test(trimmed)) return 'Please enter a valid name containing letters.';
+        if (!/[A-Za-z\u00C0-\u024F\u0600-\u06FF]{2,}/.test(trimmed)) {
+          return 'Please enter a valid name containing letters.';
+        }
         return '';
       case 'businessEmail':
         return isValidEmailFormat(trimmed)
@@ -378,17 +531,29 @@ export default function EmployerEnquiryForm({
       newTouched[key] = true;
     }
 
+    if (!privacyConsent) {
+      newErrors.privacyConsent = 'Please confirm your privacy consent before submitting.';
+      newTouched.privacyConsent = true;
+    }
+
     setErrors(newErrors);
     setTouched(newTouched);
 
     const firstInvalidKey = fieldsToValidate.find((k) => Boolean(newErrors[k]));
-    if (firstInvalidKey || fileError) {
+    if (firstInvalidKey || newErrors.privacyConsent || fileError) {
       if (firstInvalidKey && formRef.current) {
         const el = formRef.current.querySelector<HTMLElement>(`[name="${firstInvalidKey}"]`);
         el?.focus();
       }
       return;
     }
+
+    const combinedServices = [
+      ...selectedServices,
+      ...(selectedServices.includes('Other') && otherServiceText.trim()
+        ? [`Details: ${otherServiceText.trim()}`]
+        : []),
+    ].join(', ');
 
     setLoading(true);
     try {
@@ -397,10 +562,9 @@ export default function EmployerEnquiryForm({
       payload.append('companyWebsite', companyWebsite);
       payload.append('companyName', form.companyName.trim());
       payload.append('fullName', form.fullName.trim());
-      payload.append('designation', form.designation.trim());
       payload.append('businessEmail', form.businessEmail.trim());
       payload.append('phoneWhatsApp', `${countryCode.dial} ${form.phoneDigits.trim()}`);
-      payload.append('serviceRequired', form.serviceRequired);
+      payload.append('serviceRequired', combinedServices);
       payload.append('vacancies', form.vacancies.trim());
       payload.append('projectLocation', form.projectLocation.trim());
       payload.append('employmentPackage', form.employmentPackage.trim());
@@ -450,13 +614,14 @@ export default function EmployerEnquiryForm({
             setFile(null);
             setFileError('');
             setCompanyWebsite('');
+            setSelectedServices([]);
+            setOtherServiceText('');
+            setPrivacyConsent(false);
             setForm({
               companyName: '',
               fullName: '',
-              designation: '',
               businessEmail: '',
               phoneDigits: '',
-              serviceRequired: '',
               vacancies: '',
               projectLocation: '',
               employmentPackage: '',
@@ -484,12 +649,11 @@ export default function EmployerEnquiryForm({
           Employer Enquiry Form
         </h3>
         <p className="text-[#64748B] text-xs sm:text-sm font-inter">
-          Share your workforce requirement below and our recruitment team will respond with suitable sourcing support.
+          Share your workforce requirements below and our recruitment team will review them and discuss suitable sourcing support.
         </p>
       </div>
 
       <form ref={formRef} onSubmit={handleSubmit} noValidate className="space-y-4">
-        {/* Honeypot field for bot filtering */}
         <div className="hidden" aria-hidden="true">
           <label htmlFor="companyWebsite">Company Website</label>
           <input
@@ -501,6 +665,15 @@ export default function EmployerEnquiryForm({
             tabIndex={-1}
             autoComplete="off"
           />
+        </div>
+
+        <div className="pt-1 pb-1 border-b border-slate-200/80 flex items-center gap-2">
+          <span className="w-5 h-5 rounded-full bg-[#243B93] text-white text-[10px] font-montserrat font-extrabold flex items-center justify-center">
+            1
+          </span>
+          <span className="text-xs font-montserrat font-extrabold uppercase tracking-wider text-[#0B1536]">
+            Contact Information
+          </span>
         </div>
 
         <div className="grid sm:grid-cols-2 gap-4">
@@ -571,7 +744,7 @@ export default function EmployerEnquiryForm({
                   allowClear={false}
                   accentColor={accentColor}
                   buttonClassName="px-2.5 text-xs"
-                  menuClassName="min-w-[180px]"
+                  menuClassName="min-w-[200px]"
                   options={COUNTRY_CODES.map((c) => ({
                     value: c.dial,
                     label: `${c.name} (${c.dial})`,
@@ -610,22 +783,35 @@ export default function EmployerEnquiryForm({
           </div>
         </div>
 
+        <div className="pt-3 pb-1 border-b border-slate-200/80 flex items-center gap-2">
+          <span className="w-5 h-5 rounded-full bg-[#243B93] text-white text-[10px] font-montserrat font-extrabold flex items-center justify-center">
+            2
+          </span>
+          <span className="text-xs font-montserrat font-extrabold uppercase tracking-wider text-[#0B1536]">
+            Workforce &amp; Role Requirements
+          </span>
+        </div>
+
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-[11px] font-montserrat font-bold text-[#475569] uppercase tracking-wide mb-1">
               Role or Service Required
             </label>
-            <FormDropdown
-              value={form.serviceRequired}
-              placeholder="Select role or service"
-              ariaLabel="Role or Service Required"
+            <MultiServiceDropdown
+              selected={selectedServices}
+              onChange={setSelectedServices}
               accentColor={accentColor}
-              options={FORM_SERVICES_OPTIONS.map((svc) => ({
-                value: svc,
-                label: svc,
-              }))}
-              onChange={(val) => setForm((prev) => ({ ...prev, serviceRequired: val }))}
             />
+            {selectedServices.includes('Other') && (
+              <input
+                type="text"
+                maxLength={120}
+                value={otherServiceText}
+                onChange={(e) => setOtherServiceText(e.target.value)}
+                placeholder="Specify other role or service"
+                className={`${inputCls()} mt-2`}
+              />
+            )}
           </div>
           <div>
             <label className="block text-[11px] font-montserrat font-bold text-[#475569] uppercase tracking-wide mb-1">
@@ -639,7 +825,7 @@ export default function EmployerEnquiryForm({
               onBlur={handleBlur}
               maxLength={60}
               aria-invalid={Boolean(errors.vacancies && touched.vacancies)}
-              placeholder="e.g. 15 Technicians, 2 Supervisors"
+              placeholder="Example: 15 technicians, 2 supervisors."
               className={inputCls(errors.vacancies && touched.vacancies ? errors.vacancies : '')}
             />
             {touched.vacancies && <FieldError msg={errors.vacancies} />}
@@ -657,7 +843,7 @@ export default function EmployerEnquiryForm({
               value={form.projectLocation}
               onChange={handleChange}
               maxLength={120}
-              placeholder="e.g. Dubai, Abu Dhabi, Sharjah"
+              placeholder="Country, city or project location"
               className={inputCls()}
             />
           </div>
@@ -671,7 +857,7 @@ export default function EmployerEnquiryForm({
               value={form.employmentPackage}
               onChange={handleChange}
               maxLength={120}
-              placeholder="e.g. AED 2,500 + Accommodation & Visa"
+              placeholder="Example: salary, currency, accommodation, meals, transport and benefits."
               className={inputCls()}
             />
           </div>
@@ -688,7 +874,7 @@ export default function EmployerEnquiryForm({
               value={form.targetJoiningDate}
               onChange={handleChange}
               maxLength={80}
-              placeholder="e.g. Immediate / Within 30 days"
+              placeholder="Example: immediate or within 30 days."
               className={inputCls()}
             />
           </div>
@@ -701,10 +887,7 @@ export default function EmployerEnquiryForm({
               placeholder="Select industry sector"
               ariaLabel="Industry"
               accentColor={accentColor}
-              options={[
-                ...INDUSTRIES_25.map((ind) => ({ value: ind.title, label: ind.title })),
-                { value: 'Other Industry', label: 'Other Industry' },
-              ]}
+              options={FORM_INDUSTRIES_OPTIONS.map((title) => ({ value: title, label: title }))}
               onChange={(val) => setForm((prev) => ({ ...prev, industry: val }))}
             />
           </div>
@@ -712,12 +895,12 @@ export default function EmployerEnquiryForm({
 
         <div>
           <label className="block text-[11px] font-montserrat font-bold text-[#475569] uppercase tracking-wide mb-1">
-            Preferred Sourcing Country <span className="text-slate-400 font-normal normal-case">(optional)</span>
+            Preferred Sourcing <span className="text-slate-400 font-normal normal-case">(optional)</span>
           </label>
           <FormDropdown
             value={form.preferredSourcingCountry}
             placeholder="Select preferred sourcing market"
-            ariaLabel="Preferred Sourcing Country"
+            ariaLabel="Preferred Sourcing"
             accentColor={accentColor}
             options={FORM_SOURCING_OPTIONS.map((sc) => ({
               value: sc,
@@ -727,6 +910,15 @@ export default function EmployerEnquiryForm({
               setForm((prev) => ({ ...prev, preferredSourcingCountry: val }))
             }
           />
+        </div>
+
+        <div className="pt-3 pb-1 border-b border-slate-200/80 flex items-center gap-2">
+          <span className="w-5 h-5 rounded-full bg-[#243B93] text-white text-[10px] font-montserrat font-extrabold flex items-center justify-center">
+            3
+          </span>
+          <span className="text-xs font-montserrat font-extrabold uppercase tracking-wider text-[#0B1536]">
+            Additional Details &amp; Attachment
+          </span>
         </div>
 
         <div>
@@ -746,7 +938,7 @@ export default function EmployerEnquiryForm({
             rows={4}
             maxLength={2000}
             aria-invalid={Boolean(errors.requirementDetails && touched.requirementDetails)}
-            placeholder="Share role specifications, required experience, duty hours, benefits, and any other details..."
+            placeholder="Role specifications, experience, duty hours, employment terms and other details."
             className={inputCls(errors.requirementDetails && touched.requirementDetails ? errors.requirementDetails : '')}
           />
           {touched.requirementDetails && <FieldError msg={errors.requirementDetails} />}
@@ -787,7 +979,7 @@ export default function EmployerEnquiryForm({
                     Choose file to attach (PDF, DOC, DOCX, XLS, XLSX)
                   </div>
                   <div className="text-[10px] text-gray-400 font-inter">
-                    Optional · Maximum file size: 5 MB
+                    Optional, maximum file size 5 MB
                   </div>
                 </div>
               </div>
@@ -801,6 +993,27 @@ export default function EmployerEnquiryForm({
             </div>
           )}
           <FieldError msg={fileError} />
+        </div>
+
+        {/* Privacy Consent */}
+        <div>
+          <label className="flex items-start gap-2.5 text-xs text-[#475569] font-inter cursor-pointer">
+            <input
+              type="checkbox"
+              checked={privacyConsent}
+              onChange={(e) => {
+                setPrivacyConsent(e.target.checked);
+                if (e.target.checked) {
+                  setErrors((prev) => ({ ...prev, privacyConsent: '' }));
+                }
+              }}
+              className="mt-0.5 rounded border-slate-300 text-[#243B93] focus:ring-[#243B93]"
+            />
+            <span>
+              I consent to Dreams Global Group using the submitted enquiry details to respond to this workforce requirement.
+            </span>
+          </label>
+          {touched.privacyConsent && <FieldError msg={errors.privacyConsent} />}
         </div>
 
         {serverError && (

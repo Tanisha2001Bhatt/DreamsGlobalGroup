@@ -297,7 +297,7 @@ export async function POST(req: NextRequest) {
     const t = makeTransporter();
     if (!t) {
       return NextResponse.json(
-        { error: 'Email service not configured — add GMAIL_USER and GMAIL_APP_PASSWORD to .env' },
+        { error: 'Email service not configured - add GMAIL_USER and GMAIL_APP_PASSWORD to .env' },
         { status: 503 }
       );
     }
@@ -317,17 +317,17 @@ export async function POST(req: NextRequest) {
   <div style="background:#F8FAFC;border:1px solid #e2e8f0;border-top:none;padding:28px;border-radius:0 0 12px 12px;">
     <table style="width:100%;border-collapse:collapse;">
       ${row('Contact Person', escapeHtml(fullName), true)}
-      ${row('Company Name', escapeHtml(companyName || '—'))}
-      ${row('Designation', escapeHtml(designation || '—'))}
+      ${row('Company Name', escapeHtml(companyName || '-'))}
+      ${row('Designation', escapeHtml(designation || '-'))}
       ${row('Work Email', `<a href="mailto:${escapeHtml(businessEmail)}" style="color:#243B93;font-weight:600;">${escapeHtml(businessEmail)}</a>`)}
-      ${row('Phone & WhatsApp', escapeHtml(phoneWhatsApp || '—'))}
-      ${row('Work Location', escapeHtml(projectLocation || '—'))}
-      ${row('Industry', escapeHtml(industry || '—'))}
-      ${row('Role / Service Required', escapeHtml(serviceRequired || '—'), true)}
-      ${row('Number of Vacancies', escapeHtml(vacancies || '—'))}
-      ${row('Employment Package', escapeHtml(employmentPackage || '—'))}
-      ${row('Preferred Timeline', escapeHtml(targetJoiningDate || '—'))}
-      ${row('Preferred Source Market', escapeHtml(preferredSourcingCountry || '—'))}
+      ${row('Phone & WhatsApp', escapeHtml(phoneWhatsApp || '-'))}
+      ${row('Work Location', escapeHtml(projectLocation || '-'))}
+      ${row('Industry', escapeHtml(industry || '-'))}
+      ${row('Role / Service Required', escapeHtml(serviceRequired || '-'), true)}
+      ${row('Number of Vacancies', escapeHtml(vacancies || '-'))}
+      ${row('Employment Package', escapeHtml(employmentPackage || '-'))}
+      ${row('Preferred Timeline', escapeHtml(targetJoiningDate || '-'))}
+      ${row('Preferred Source Market', escapeHtml(preferredSourcingCountry || '-'))}
       ${row('Attached Document', escapeHtml(attachmentLabel))}
       <tr><td style="padding:10px 0;color:#64748B;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;vertical-align:top;">Additional Details</td><td style="padding:10px 0;font-size:14px;white-space:pre-line;">${escapeHtml(requirementDetails)}</td></tr>
     </table>
@@ -344,7 +344,7 @@ export async function POST(req: NextRequest) {
         from: `"${sourcePage}" <${t.gmailUser}>`,
         to: ['connect@dreamsglobalhr.com'],
         replyTo: businessEmail,
-        subject: `New Employer Enquiry: ${companyName || fullName} — ${serviceRequired || 'General'}`,
+        subject: `New Employer Enquiry: ${companyName || fullName} - ${serviceRequired || 'General'}`,
         html,
         attachments,
       });
@@ -352,6 +352,50 @@ export async function POST(req: NextRequest) {
       const msg = smtpErr instanceof Error ? smtpErr.message : String(smtpErr);
       console.error('SMTP send error:', msg);
       return NextResponse.json({ error: `Email delivery failed: ${msg}` }, { status: 502 });
+    }
+
+    // Best-effort auto-reply confirmation to the employer
+    try {
+      const autoReplyHtml = `
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"></head>
+<body style="font-family:Arial,sans-serif;max-width:620px;margin:0 auto;padding:20px;color:#0F172A;">
+  <div style="background:#0B1536;padding:24px;border-radius:12px 12px 0 0;text-align:center;">
+    <h1 style="color:white;margin:0;font-size:20px;">Thank You for Contacting Dreams Global Group</h1>
+    <p style="color:#38BDF8;margin:6px 0 0;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">Follow Your Dreams</p>
+  </div>
+  <div style="background:#F8FAFC;border:1px solid #e2e8f0;border-top:none;padding:28px;border-radius:0 0 12px 12px;">
+    <p style="font-size:14px;line-height:1.6;margin-top:0;">Dear ${escapeHtml(fullName)},</p>
+    <p style="font-size:14px;line-height:1.6;color:#334155;">
+      Thank you for sharing your workforce requirements with <strong>${escapeHtml(sourcePage)}</strong>. Our recruitment team has received your enquiry and will review it and get in touch shortly.
+    </p>
+    <div style="background:white;border:1px solid #e2e8f0;border-radius:8px;padding:16px;margin:20px 0;font-size:13px;color:#334155;">
+      <div style="margin-bottom:6px;"><strong>Company:</strong> ${escapeHtml(companyName || '-')}</div>
+      <div style="margin-bottom:6px;"><strong>Service / Role:</strong> ${escapeHtml(serviceRequired || 'General Enquiry')}</div>
+      <div style="margin-bottom:6px;"><strong>Vacancies:</strong> ${escapeHtml(vacancies || '-')}</div>
+      <div><strong>Work Location:</strong> ${escapeHtml(projectLocation || 'United Arab Emirates')}</div>
+    </div>
+    <p style="font-size:13px;line-height:1.6;color:#475569;">
+      For urgent enquiries, you can reach us directly:<br/>
+      <strong>Recruitment Enquiries / WhatsApp:</strong> +971 52 749 4249<br/>
+      <strong>Office:</strong> +971 4 346 4819<br/>
+      <strong>Email:</strong> <a href="mailto:connect@dreamsglobalhr.com" style="color:#243B93;">connect@dreamsglobalhr.com</a>
+    </p>
+  </div>
+  <p style="text-align:center;color:#94a3b8;font-size:11px;margin-top:16px;">Dreams Global Group &middot; United Arab Emirates &middot; dreamsglobalgroup.com</p>
+</body>
+</html>`;
+
+      await t.transporter.sendMail({
+        from: `"Dreams Global Group" <${t.gmailUser}>`,
+        to: businessEmail,
+        replyTo: 'connect@dreamsglobalhr.com',
+        subject: `Enquiry Received - ${sourcePage}`,
+        html: autoReplyHtml,
+      });
+    } catch (replyErr) {
+      console.warn('Employer auto-reply warning:', replyErr);
     }
 
     return NextResponse.json({ success: true });
