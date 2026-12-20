@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
-import nodemailer from 'nodemailer';
+import { readFile } from 'fs/promises';
+import { join } from 'path';
+// import nodemailer from 'nodemailer'; // Commented out: replaced by Resend API (kept for reference/fallback)
 
 const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB (safe within Netlify ~6 MB function limit)
 
@@ -93,6 +95,8 @@ function matchesMagicBytes(ext: string, buf: Buffer): boolean {
   return false;
 }
 
+/*
+// --- Legacy Gmail SMTP Transport (commented out in favour of Resend) ---
 function makeTransporter() {
   const gmailUser = process.env.GMAIL_USER;
   const gmailPass = (process.env.GMAIL_APP_PASSWORD || '').replace(/\s/g, '');
@@ -118,6 +122,81 @@ export async function GET() {
   try {
     await t.transporter.verify();
     return NextResponse.json({ ok: true, message: `SMTP connected as ${t.gmailUser}` });
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : String(err);
+    return NextResponse.json({ ok: false, error: msg });
+  }
+}
+*/
+
+function getResendConfig() {
+  const apiKey = (process.env.RESEND_API_KEY || '').trim();
+  if (!apiKey) return null;
+
+  return {
+    apiKey,
+    fromEmail:
+      (process.env.RESEND_FROM_EMAIL || '').trim() ||
+      'Dreams Global Group <onboarding@resend.dev>',
+    toEmail:
+      (process.env.RESEND_TO_EMAIL || '').trim() || 'connect@dreamsglobalhr.com',
+  };
+}
+
+async function sendViaResend(
+  apiKey: string,
+  payload: {
+    from: string;
+    to: string[];
+    reply_to?: string;
+    subject: string;
+    html: string;
+    attachments?: Array<{
+      filename: string;
+      content: string;
+      content_id?: string;
+      content_type?: string;
+    }>;
+  }
+) {
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(payload),
+  });
+
+  if (!res.ok) {
+    const errBody = await res.text();
+    throw new Error(`Resend API (${res.status}): ${errBody}`);
+  }
+
+  return res.json();
+}
+
+export async function GET() {
+  const cfg = getResendConfig();
+  if (!cfg) {
+    return NextResponse.json({
+      ok: false,
+      error: 'RESEND_API_KEY missing from environment variables',
+    });
+  }
+
+  try {
+    const res = await fetch('https://api.resend.com/domains', {
+      headers: { Authorization: `Bearer ${cfg.apiKey}` },
+    });
+    if (!res.ok) {
+      const msg = await res.text();
+      return NextResponse.json({ ok: false, error: `Resend API (${res.status}): ${msg}` });
+    }
+    return NextResponse.json({
+      ok: true,
+      message: `Resend API connected (from: ${cfg.fromEmail}, to: ${cfg.toEmail})`,
+    });
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : String(err);
     return NextResponse.json({ ok: false, error: msg });
@@ -294,10 +373,21 @@ export async function POST(req: NextRequest) {
       attachmentLabel = `${safeName} (${(file.size / 1024).toFixed(1)} KB)`;
     }
 
+    /*
+    // --- Legacy Gmail SMTP check (commented out) ---
     const t = makeTransporter();
     if (!t) {
       return NextResponse.json(
         { error: 'Email service not configured - add GMAIL_USER and GMAIL_APP_PASSWORD to .env' },
+        { status: 503 }
+      );
+    }
+    */
+
+    const resendCfg = getResendConfig();
+    if (!resendCfg) {
+      return NextResponse.json(
+        { error: 'Email service not configured - add RESEND_API_KEY to environment variables' },
         { status: 503 }
       );
     }
@@ -339,6 +429,8 @@ export async function POST(req: NextRequest) {
 </body>
 </html>`;
 
+    /*
+    // --- Legacy Gmail SMTP notification send (commented out) ---
     try {
       await t.transporter.sendMail({
         from: `"${sourcePage}" <${t.gmailUser}>`,
@@ -353,16 +445,61 @@ export async function POST(req: NextRequest) {
       console.error('SMTP send error:', msg);
       return NextResponse.json({ error: `Email delivery failed: ${msg}` }, { status: 502 });
     }
+    */
+
+    try {
+      const fromAddress = resendCfg.fromEmail.includes('<')
+        ? resendCfg.fromEmail.replace(/^[^<]+</, `"${sourcePage}" <`)
+        : `"${sourcePage}" <${resendCfg.fromEmail}>`;
+
+      await sendViaResend(resendCfg.apiKey, {
+        from: fromAddress,
+        to: [resendCfg.toEmail],
+        reply_to: businessEmail,
+        subject: `New Employer Enquiry: ${companyName || fullName} - ${serviceRequired || 'General'}`,
+        html,
+        ...(attachments.length > 0
+          ? {
+              attachments: attachments.map((a) => ({
+                filename: a.filename,
+                content: a.content.toString('base64'),
+              })),
+            }
+          : {}),
+      });
+    } catch (resendErr: unknown) {
+      const msg = resendErr instanceof Error ? resendErr.message : String(resendErr);
+      console.error('Resend send error:', msg);
+      return NextResponse.json({ error: `Email delivery failed: ${msg}` }, { status: 502 });
+    }
 
     // Best-effort auto-reply confirmation to the employer
     try {
+      let logoBase64: string | null = null;
+      try {
+        const logoPath = join(
+          process.cwd(),
+          'public',
+          'WhatsApp_Image_2026-06-14_at_14.00.12_(2).jpeg'
+        );
+        const logoBuf = await readFile(logoPath);
+        logoBase64 = logoBuf.toString('base64');
+      } catch {
+        logoBase64 = null;
+      }
+
+      const logoBlock = logoBase64
+        ? `<div style="display:inline-block;background:#FFFFFF;padding:8px 14px;border-radius:10px;margin-bottom:14px;"><img src="cid:dg-logo" alt="${escapeHtml(sourcePage)}" style="height:44px;width:auto;display:block;" /></div>`
+        : '';
+
       const autoReplyHtml = `
 <!DOCTYPE html>
 <html>
 <head><meta charset="utf-8"></head>
 <body style="font-family:Arial,sans-serif;max-width:620px;margin:0 auto;padding:20px;color:#0F172A;">
   <div style="background:#0B1536;padding:24px;border-radius:12px 12px 0 0;text-align:center;">
-    <h1 style="color:white;margin:0;font-size:20px;">Thank You for Contacting Dreams Global Group</h1>
+    ${logoBlock}
+    <h1 style="color:white;margin:0;font-size:20px;">Thank You for Contacting ${escapeHtml(sourcePage)}</h1>
     <p style="color:#38BDF8;margin:6px 0 0;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">Follow Your Dreams</p>
   </div>
   <div style="background:#F8FAFC;border:1px solid #e2e8f0;border-top:none;padding:28px;border-radius:0 0 12px 12px;">
@@ -383,16 +520,43 @@ export async function POST(req: NextRequest) {
       <strong>Email:</strong> <a href="mailto:connect@dreamsglobalhr.com" style="color:#243B93;">connect@dreamsglobalhr.com</a>
     </p>
   </div>
-  <p style="text-align:center;color:#94a3b8;font-size:11px;margin-top:16px;">Dreams Global Group &middot; United Arab Emirates &middot; dreamsglobalgroup.com</p>
+  <p style="text-align:center;color:#94a3b8;font-size:11px;margin-top:16px;">${escapeHtml(sourcePage)} &middot; United Arab Emirates &middot; dreamsglobalgroup.com</p>
 </body>
 </html>`;
 
+      /*
+      // --- Legacy Gmail SMTP auto-reply (commented out) ---
       await t.transporter.sendMail({
-        from: `"Dreams Global Group" <${t.gmailUser}>`,
+        from: `"${sourcePage}" <${t.gmailUser}>`,
         to: businessEmail,
         replyTo: 'connect@dreamsglobalhr.com',
         subject: `Enquiry Received - ${sourcePage}`,
         html: autoReplyHtml,
+      });
+      */
+
+      const autoReplyFrom = resendCfg.fromEmail.includes('<')
+        ? resendCfg.fromEmail.replace(/^[^<]+</, `"${sourcePage}" <`)
+        : `"${sourcePage}" <${resendCfg.fromEmail}>`;
+
+      await sendViaResend(resendCfg.apiKey, {
+        from: autoReplyFrom,
+        to: [businessEmail],
+        reply_to: 'connect@dreamsglobalhr.com',
+        subject: `Enquiry Received - ${sourcePage}`,
+        html: autoReplyHtml,
+        ...(logoBase64
+          ? {
+              attachments: [
+                {
+                  filename: 'dreams-global-logo.jpg',
+                  content: logoBase64,
+                  content_type: 'image/jpeg',
+                  content_id: 'dg-logo',
+                },
+              ],
+            }
+          : {}),
       });
     } catch (replyErr) {
       console.warn('Employer auto-reply warning:', replyErr);

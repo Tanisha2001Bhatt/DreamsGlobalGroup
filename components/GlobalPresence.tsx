@@ -339,7 +339,7 @@ export default function GlobalPresence() {
             </div>
           </div>
 
-          <div className="bg-slate-100 text-[#0F172A] border-l-4 border-[#243B93] px-5 py-3 text-xs font-inter italic">
+          <div className="bg-[#091230] text-slate-300 border-t border-white/10 px-4 sm:px-5 py-3 text-[11px] sm:text-xs font-inter italic leading-relaxed">
             {NETWORK_MAP_CAPTION}
           </div>
         </div>

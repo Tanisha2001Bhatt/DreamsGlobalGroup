@@ -15,7 +15,7 @@ export const BRAND = {
   location: 'United Arab Emirates',
   recruitmentPhone: '+971 52 749 4249',
   recruitmentPhoneHref: 'tel:+971527494249',
-  whatsappHref: 'https://wa.me/971527494249',
+  whatsappHref: 'https://api.whatsapp.com/send?phone=971527494249',
   officePhone: '+971 4 346 4819',
   officePhoneHref: 'tel:+97143464819',
   primaryEmail: 'connect@dreamsglobalhr.com',

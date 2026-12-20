@@ -201,7 +201,7 @@ export default function Services() {
             ))}
           </div>
 
-          <div className="mt-6 bg-slate-100 text-[#0F172A] border-l-4 border-[#243B93] rounded-r-lg px-4 py-3 text-xs font-inter italic">
+          <div className="mt-6 bg-white/[0.06] border border-white/15 border-l-4 border-l-[#38BDF8] rounded-xl px-4 py-3.5 text-xs sm:text-sm font-inter italic text-slate-200 leading-relaxed">
             {PROCESS_DISCLAIMER}
           </div>
         </div>

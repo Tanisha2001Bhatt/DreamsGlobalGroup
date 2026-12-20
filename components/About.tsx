@@ -2,8 +2,28 @@
 
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
-import { CheckCircle2, ShieldCheck, Target, Eye, ArrowRight } from 'lucide-react';
+import {
+  CheckCircle2,
+  ShieldCheck,
+  Target,
+  Eye,
+  ArrowRight,
+  HeartHandshake,
+  Award,
+  ClipboardCheck,
+  Users,
+  TrendingUp,
+} from 'lucide-react';
 import { CORE_VALUES, MISSION_TEXT, VISION_TEXT } from '@/lib/shared-content';
+
+const CORE_VALUE_ICONS = [
+  ShieldCheck,
+  HeartHandshake,
+  Award,
+  ClipboardCheck,
+  Users,
+  TrendingUp,
+];
 
 export default function About() {
   const ref = useRef(null);
@@ -157,24 +177,32 @@ export default function About() {
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {CORE_VALUES.map((val, idx) => (
-              <div
-                key={val.title}
-                className="bg-[#F8FAFC] rounded-xl p-6 border border-slate-200 hover:border-[#243B93]/40 transition-colors"
-              >
-                <div className="flex items-center justify-between mb-2.5">
-                  <h4 className="font-montserrat font-bold text-[#0F172A] text-base">
-                    {val.title}
-                  </h4>
-                  <span className="text-xs font-montserrat font-bold text-[#243B93]/60">
-                    0{idx + 1}
-                  </span>
+            {CORE_VALUES.map((val, idx) => {
+              const Icon = CORE_VALUE_ICONS[idx % CORE_VALUE_ICONS.length];
+              return (
+                <div
+                  key={val.title}
+                  className="bg-[#F8FAFC] rounded-xl p-6 border border-slate-200 hover:border-[#243B93]/40 transition-colors"
+                >
+                  <div className="flex items-center justify-between gap-3 mb-3">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-[#243B93]/10 text-[#243B93] flex items-center justify-center shrink-0">
+                        <Icon size={19} aria-hidden="true" />
+                      </div>
+                      <h4 className="font-montserrat font-bold text-[#0F172A] text-base">
+                        {val.title}
+                      </h4>
+                    </div>
+                    <span className="text-xs font-montserrat font-bold text-[#243B93]/60">
+                      0{idx + 1}
+                    </span>
+                  </div>
+                  <p className="text-[#475569] text-xs sm:text-sm font-inter leading-relaxed text-left">
+                    {val.desc}
+                  </p>
                 </div>
-                <p className="text-[#475569] text-xs sm:text-sm font-inter leading-relaxed text-left">
-                  {val.desc}
-                </p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

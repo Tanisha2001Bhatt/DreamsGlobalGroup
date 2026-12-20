@@ -61,20 +61,20 @@ export default function Contact() {
                   <div className="text-[11px] font-montserrat font-bold uppercase tracking-wider text-slate-400">
                     Phone Numbers
                   </div>
-                  <div>
-                    <span className="text-slate-500">Recruitment Enquiries: </span>
+                  <div className="flex flex-wrap items-baseline gap-x-1.5">
+                    <span className="text-slate-500">Recruitment Enquiries:</span>
                     <a
                       href={BRAND.recruitmentPhoneHref}
-                      className="font-semibold text-[#0F172A] hover:text-[#243B93]"
+                      className="font-semibold text-[#0F172A] hover:text-[#243B93] whitespace-nowrap"
                     >
                       {BRAND.recruitmentPhone}
                     </a>
                   </div>
-                  <div>
-                    <span className="text-slate-500">Office: </span>
+                  <div className="flex flex-wrap items-baseline gap-x-1.5">
+                    <span className="text-slate-500">Office:</span>
                     <a
                       href={BRAND.officePhoneHref}
-                      className="font-semibold text-[#0F172A] hover:text-[#243B93]"
+                      className="font-semibold text-[#0F172A] hover:text-[#243B93] whitespace-nowrap"
                     >
                       {BRAND.officePhone}
                     </a>
@@ -86,14 +86,14 @@ export default function Contact() {
                 <div className="w-10 h-10 bg-[#243B93] rounded-lg flex items-center justify-center text-white flex-shrink-0">
                   <Mail size={18} />
                 </div>
-                <div className="space-y-1 text-sm font-inter min-w-0">
+                <div className="space-y-1 text-[13px] sm:text-sm font-inter min-w-0">
                   <div className="text-[11px] font-montserrat font-bold uppercase tracking-wider text-slate-400">
                     Email
                   </div>
                   <div>
                     <a
                       href={`mailto:${BRAND.primaryEmail}`}
-                      className="font-semibold text-[#243B93] hover:underline break-all"
+                      className="font-semibold text-[#243B93] hover:underline whitespace-nowrap"
                     >
                       {BRAND.primaryEmail}
                     </a>
@@ -101,7 +101,7 @@ export default function Contact() {
                   <div>
                     <a
                       href={`mailto:${BRAND.secondaryEmail}`}
-                      className="font-semibold text-[#243B93] hover:underline break-all"
+                      className="font-semibold text-[#243B93] hover:underline whitespace-nowrap"
                     >
                       {BRAND.secondaryEmail}
                     </a>
@@ -128,10 +128,13 @@ export default function Contact() {
                   href={BRAND.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 w-full px-5 py-3 bg-[#16A34A] hover:bg-[#15803D] text-white text-xs sm:text-sm font-montserrat font-bold rounded-lg transition-colors"
+                  className="inline-flex items-center justify-center gap-2 w-full px-3 sm:px-5 py-3 bg-[#16A34A] hover:bg-[#15803D] text-white text-xs sm:text-sm font-montserrat font-bold rounded-lg transition-colors whitespace-nowrap"
                 >
-                  <MessageCircle size={17} />
-                  Chat on WhatsApp: {BRAND.recruitmentPhone}
+                  <MessageCircle size={17} className="shrink-0" />
+                  <span>
+                    Chat on WhatsApp:{' '}
+                    <span className="whitespace-nowrap">{BRAND.recruitmentPhone}</span>
+                  </span>
                 </a>
                 <a
                   href={BRAND.brochurePdfHref}
