@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
+import PrivacyPolicyModal from '@/components/PrivacyPolicyModal';
 import {
   Send,
   CheckCircle2,
@@ -386,6 +387,13 @@ export default function EmployerEnquiryForm({
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
   const [otherServiceText, setOtherServiceText] = useState('');
   const [privacyConsent, setPrivacyConsent] = useState(false);
+  const [showPrivacyModal, setShowPrivacyModal] = useState(false);
+
+  const privacyVariant = sourcePage.includes('HR Consultancy')
+    ? 'hr-consultancy'
+    : sourcePage.includes('Recruitment Agency')
+    ? 'recruitment-agency'
+    : 'group';
 
   const [form, setForm] = useState({
     companyName: '',
@@ -1010,7 +1018,18 @@ export default function EmployerEnquiryForm({
               className="mt-0.5 rounded border-slate-300 text-[#243B93] focus:ring-[#243B93]"
             />
             <span>
-              I consent to Dreams Global Group using the submitted enquiry details to respond to this workforce requirement.
+              I consent to {sourcePage} using the submitted enquiry details to respond to this workforce requirement. Please read our{' '}
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setShowPrivacyModal(true);
+                }}
+                className="font-semibold text-[#243B93] underline underline-offset-2 hover:text-[#C62828]"
+              >
+                Privacy Policy
+              </button>{' '}
+              to see how we use the information you submit.
             </span>
           </label>
           {touched.privacyConsent && <FieldError msg={errors.privacyConsent} />}
@@ -1040,6 +1059,12 @@ export default function EmployerEnquiryForm({
           )}
         </button>
       </form>
+
+      <PrivacyPolicyModal
+        open={showPrivacyModal}
+        onClose={() => setShowPrivacyModal(false)}
+        variant={privacyVariant}
+      />
     </>
   );
 }

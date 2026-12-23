@@ -28,3 +28,27 @@
   to = "/recruitment-agency"
   status = 200
   force = true
+
+[[redirects]]
+  from = "https://dreamsglobalhr.com/privacy-policy"
+  to = "/hr-consultancy/privacy-policy"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://www.dreamsglobalhr.com/privacy-policy"
+  to = "/hr-consultancy/privacy-policy"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://dreamsglobalrecruitment.com/privacy-policy"
+  to = "/recruitment-agency/privacy-policy"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://www.dreamsglobalrecruitment.com/privacy-policy"
+  to = "/recruitment-agency/privacy-policy"
+  status = 200
+  force = true

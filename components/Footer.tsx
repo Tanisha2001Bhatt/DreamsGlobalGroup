@@ -239,7 +239,16 @@ export default function Footer() {
         {/* Copyright */}
         <div className="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
           <div>&copy; 2026 Dreams Global Group. All rights reserved.</div>
-          <div className="font-montserrat font-semibold text-slate-300">{BRAND.tagline}</div>
+          <div className="flex items-center gap-4">
+            <Link
+              href="/privacy-policy"
+              className="hover:text-white underline underline-offset-4 transition-colors"
+            >
+              Privacy Policy
+            </Link>
+            <span className="text-slate-600">|</span>
+            <div className="font-montserrat font-semibold text-slate-300">{BRAND.tagline}</div>
+          </div>
         </div>
       </div>
     </footer>

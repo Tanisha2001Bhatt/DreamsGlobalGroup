@@ -166,7 +166,7 @@ export default function RecruitmentAgencyPage() {
         <DivisionServicesSection config={RECRUITMENT_CONFIG} />
         <DivisionIndustriesSection />
         <DivisionGlobalReachSection />
-        <DivisionCandidatesAndFAQSection />
+        <DivisionCandidatesAndFAQSection slug="recruitment-agency" />
         <DivisionContactAndFooter config={RECRUITMENT_CONFIG} />
       </main>
     </div>

@@ -61,6 +61,7 @@ import {
 import GlobalPresence from '@/components/GlobalPresence';
 import EmployerEnquiryForm from '@/components/EmployerEnquiryForm';
 import IndustryModal from '@/components/IndustryModal';
+import PrivacyPolicyModal from '@/components/PrivacyPolicyModal';
 import { getIndustryVectorIcon } from '@/lib/industry-icons';
 
 export interface DivisionConfig {
@@ -799,9 +800,8 @@ export function DivisionIndustriesSection() {
                 key={ind.id}
                 type="button"
                 onClick={() => setSelectedIndustry(ind)}
-                className={`${
-                  hiddenOnMobile ? 'hidden sm:flex' : 'flex'
-                } text-left p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#243B93] hover:bg-white hover:shadow-md transition-all flex-col justify-between group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#243B93]`}
+                className={`${hiddenOnMobile ? 'hidden sm:flex' : 'flex'
+                  } text-left p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#243B93] hover:bg-white hover:shadow-md transition-all flex-col justify-between group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#243B93]`}
               >
                 <div>
                   <div className="w-8 h-8 rounded-lg bg-[#243B93]/10 text-[#243B93] group-hover:bg-[#243B93] group-hover:text-white flex items-center justify-center mb-2.5 transition-colors">
@@ -873,8 +873,15 @@ export function DivisionGlobalReachSection() {
   return <GlobalPresence />;
 }
 
-export function DivisionCandidatesAndFAQSection() {
+export function DivisionCandidatesAndFAQSection({
+  slug = 'hr-consultancy',
+}: {
+  slug?: string;
+}) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [showPrivacyModal, setShowPrivacyModal] = useState(false);
+  const privacyVariant =
+    slug === 'recruitment-agency' ? 'recruitment-agency' : 'hr-consultancy';
 
   return (
     <section
@@ -924,7 +931,7 @@ export function DivisionCandidatesAndFAQSection() {
                 </p>
               </div>
             </div>
-            <div className="lg:col-span-4 flex flex-col gap-3">
+            <div className="lg:col-span-4 flex flex-col gap-2.5">
               <a
                 href={FOR_CANDIDATES.mailtoHref}
                 className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#243B93] hover:bg-[#1B2D73] text-white text-sm font-bold shadow-sm transition-colors"
@@ -932,6 +939,17 @@ export function DivisionCandidatesAndFAQSection() {
                 <Mail className="w-4 h-4" />
                 {FOR_CANDIDATES.buttonLabel}
               </a>
+              <p className="text-xs text-slate-600 text-center leading-relaxed">
+                Please read our{' '}
+                <button
+                  type="button"
+                  onClick={() => setShowPrivacyModal(true)}
+                  className="font-semibold text-[#243B93] underline underline-offset-2 hover:text-[#C62828]"
+                >
+                  Privacy Policy
+                </button>{' '}
+                to see how we use the information you submit.
+              </p>
             </div>
           </div>
         </div>
@@ -979,6 +997,11 @@ export function DivisionCandidatesAndFAQSection() {
           </div>
         </div>
       </div>
+      <PrivacyPolicyModal
+        open={showPrivacyModal}
+        onClose={() => setShowPrivacyModal(false)}
+        variant={privacyVariant}
+      />
     </section>
   );
 }
@@ -1342,7 +1365,16 @@ export function DivisionContactAndFooter({ config }: { config: DivisionConfig })
           {/* Copyright */}
           <div className="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
             <div>&copy; 2026 {config.name}. All rights reserved.</div>
-            <div className="font-montserrat font-semibold text-slate-300">{BRAND.tagline}</div>
+            <div className="flex items-center gap-4">
+              <Link
+                href={`/${config.slug}/privacy-policy`}
+                className="hover:text-white underline underline-offset-4 transition-colors"
+              >
+                Privacy Policy
+              </Link>
+              <span className="text-slate-600">|</span>
+              <div className="font-montserrat font-semibold text-slate-300">{BRAND.tagline}</div>
+            </div>
           </div>
         </div>
       </footer>

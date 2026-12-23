@@ -169,7 +169,7 @@ export default function HRConsultancyPage() {
         <DivisionServicesSection config={HR_CONFIG} />
         <DivisionIndustriesSection />
         <DivisionGlobalReachSection />
-        <DivisionCandidatesAndFAQSection />
+        <DivisionCandidatesAndFAQSection slug="hr-consultancy" />
         <DivisionContactAndFooter config={HR_CONFIG} />
       </main>
     </div>

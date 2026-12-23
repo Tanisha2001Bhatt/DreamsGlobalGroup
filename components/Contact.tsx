@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import {
   MapPin,
   Phone,
@@ -10,9 +11,12 @@ import {
   Download,
 } from 'lucide-react';
 import EmployerEnquiryForm from '@/components/EmployerEnquiryForm';
+import PrivacyPolicyModal from '@/components/PrivacyPolicyModal';
 import { BRAND, FOR_CANDIDATES } from '@/lib/shared-content';
 
 export default function Contact() {
+  const [showPrivacyModal, setShowPrivacyModal] = useState(false);
+
   return (
     <section id="contact" className="py-12 sm:py-16 bg-white">
       <div className="w-full px-4 sm:px-6 lg:px-8">
@@ -181,7 +185,7 @@ export default function Contact() {
                   {FOR_CANDIDATES.suggestedSubject}
                 </div>
               </div>
-              <div className="mb-4">
+              <div className="mb-4 space-y-2">
                 <a
                   href={FOR_CANDIDATES.mailtoHref}
                   className="inline-flex items-center justify-center gap-2 w-full px-4 py-3 bg-[#C62828] hover:bg-[#a91f1f] text-white text-xs sm:text-sm font-montserrat font-bold rounded-lg transition-colors"
@@ -189,6 +193,17 @@ export default function Contact() {
                   <Mail size={16} />
                   {FOR_CANDIDATES.buttonLabel}
                 </a>
+                <p className="text-[11px] text-slate-300 font-inter text-center">
+                  Please read our{' '}
+                  <button
+                    type="button"
+                    onClick={() => setShowPrivacyModal(true)}
+                    className="text-[#38BDF8] underline underline-offset-2 hover:text-white"
+                  >
+                    Privacy Policy
+                  </button>{' '}
+                  to see how we use the information you submit.
+                </p>
               </div>
               <p className="bg-white/10 border-l-2 border-[#38BDF8] rounded-r-lg px-3.5 py-2.5 text-[11px] text-slate-200 font-inter italic leading-relaxed">
                 {FOR_CANDIDATES.disclaimer}
@@ -202,6 +217,11 @@ export default function Contact() {
           </div>
         </div>
       </div>
+      <PrivacyPolicyModal
+        open={showPrivacyModal}
+        onClose={() => setShowPrivacyModal(false)}
+        variant="group"
+      />
     </section>
   );
 }
