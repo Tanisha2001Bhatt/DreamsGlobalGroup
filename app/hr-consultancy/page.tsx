@@ -10,10 +10,50 @@ import {
   DivisionContactAndFooter,
   type DivisionConfig,
 } from '@/components/DivisionSharedSections';
-import { BRAND } from '@/lib/shared-content';
+import { BRAND, FAQS } from '@/lib/shared-content';
 import PageLoader from '@/components/PageLoader';
+import JsonLd from '@/components/JsonLd';
+
+const hrJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'EmploymentAgency',
+  name: BRAND.hrConsultancyName,
+  url: 'https://dreamsglobalhr.com',
+  image: 'https://dreamsglobalgroup.com/images/hr-consultancy-hero.jpg',
+  description:
+    'UAE-based ISO 9001:2015 certified HR consultancy providing Overseas & Local Recruitment for Blue-Collar & White-Collar Roles and coordinated HR support.',
+  foundingDate: '2018-12',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'SAIF Zone, Sharjah',
+    addressCountry: 'AE',
+  },
+  telephone: '+971-52-749-4249',
+  email: BRAND.primaryEmail,
+  parentOrganization: {
+    '@type': 'Organization',
+    name: BRAND.groupName,
+    url: 'https://dreamsglobalgroup.com',
+  },
+};
+
+const hrFaqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: 'https://dreamsglobalhr.com',
+  },
   title:
     'Dreams Global HR Consultancy | Overseas & Local Recruitment and HR Support',
   description:
@@ -27,6 +67,22 @@ export const metadata: Metadata = {
     siteName: 'Dreams Global HR Consultancy',
     locale: 'en_AE',
     type: 'website',
+    images: [
+      {
+        url: '/images/hr-consultancy-hero.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Dreams Global HR Consultancy - Overseas & Local Recruitment and HR Support',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title:
+      'Dreams Global HR Consultancy | Overseas & Local Recruitment and HR Support',
+    description:
+      'UAE-based ISO 9001:2015 certified HR consultancy providing Overseas & Local Recruitment for Blue-Collar & White-Collar Roles and coordinated HR support.',
+    images: ['/images/hr-consultancy-hero.jpg'],
   },
 };
 
@@ -72,6 +128,8 @@ const HR_CONFIG: DivisionConfig = {
 export default function HRConsultancyPage() {
   return (
     <div id="top" className="min-h-screen bg-white text-[#0B1536]">
+      <JsonLd data={hrJsonLd} />
+      <JsonLd data={hrFaqJsonLd} />
       <PageLoader title="Dreams Global HR Consultancy" />
       <DivisionHeader config={HR_CONFIG} />
 

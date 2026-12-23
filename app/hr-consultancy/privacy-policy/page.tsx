@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 import PrivacyPolicyPage from '@/components/PrivacyPolicyPage';
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: 'https://dreamsglobalhr.com/privacy-policy',
+  },
   title: 'Privacy Policy | Dreams Global HR Consultancy',
   description:
     'Privacy Policy for Dreams Global HR Consultancy, explaining how enquiry and recruitment information is collected, used and protected.',

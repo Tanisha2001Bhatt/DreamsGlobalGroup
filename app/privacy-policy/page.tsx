@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 import PrivacyPolicyPage from '@/components/PrivacyPolicyPage';
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: 'https://dreamsglobalgroup.com/privacy-policy',
+  },
   title: 'Privacy Policy | Dreams Global Group',
   description:
     'Privacy Policy for Dreams Global Group (dreamsglobalgroup.com), explaining how enquiry and recruitment information is collected, used and protected.',

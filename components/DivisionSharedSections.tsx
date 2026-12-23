@@ -1367,7 +1367,7 @@ export function DivisionContactAndFooter({ config }: { config: DivisionConfig })
             <div>&copy; 2026 {config.name}. All rights reserved.</div>
             <div className="flex items-center gap-4">
               <Link
-                href={`/${config.slug}/privacy-policy`}
+                href={`${config.slug}/privacy-policy`}
                 className="hover:text-white underline underline-offset-4 transition-colors"
               >
                 Privacy Policy

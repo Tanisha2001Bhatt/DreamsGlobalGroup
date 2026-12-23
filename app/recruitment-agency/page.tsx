@@ -11,8 +11,47 @@ import {
   type DivisionConfig,
 } from '@/components/DivisionSharedSections';
 import PageLoader from '@/components/PageLoader';
+import JsonLd from '@/components/JsonLd';
+import { BRAND, FAQS } from '@/lib/shared-content';
+
+const recruitmentJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'EmploymentAgency',
+  name: BRAND.recruitmentAgencyName,
+  url: 'https://dreamsglobalrecruitment.com',
+  image: 'https://dreamsglobalgroup.com/images/recruitment-agency-hero.jpg',
+  description:
+    'UAE-based recruitment agency providing Overseas & Local Recruitment for Blue-Collar & White-Collar Roles across 25 industry sectors, with coordinated HR support.',
+  address: {
+    '@type': 'PostalAddress',
+    addressCountry: 'AE',
+  },
+  telephone: '+971-52-749-4249',
+  email: BRAND.primaryEmail,
+  parentOrganization: {
+    '@type': 'Organization',
+    name: BRAND.groupName,
+    url: 'https://dreamsglobalgroup.com',
+  },
+};
+
+const recruitmentFaqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: 'https://dreamsglobalrecruitment.com',
+  },
   title: 'Dreams Global Recruitment Agency | Overseas & Local Recruitment',
   description:
     'UAE-based recruitment agency providing Overseas & Local Recruitment for Blue-Collar & White-Collar Roles across 25 industry sectors, with coordinated HR support.',
@@ -24,6 +63,21 @@ export const metadata: Metadata = {
     siteName: 'Dreams Global Recruitment Agency',
     locale: 'en_AE',
     type: 'website',
+    images: [
+      {
+        url: '/images/recruitment-agency-hero.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Dreams Global Recruitment Agency - Overseas & Local Recruitment',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Dreams Global Recruitment Agency | Overseas & Local Recruitment',
+    description:
+      'UAE-based recruitment agency providing Overseas & Local Recruitment for Blue-Collar & White-Collar Roles across 25 industry sectors, with coordinated HR support.',
+    images: ['/images/recruitment-agency-hero.jpg'],
   },
 };
 
@@ -69,6 +123,8 @@ const RECRUITMENT_CONFIG: DivisionConfig = {
 export default function RecruitmentAgencyPage() {
   return (
     <div id="top" className="min-h-screen bg-white text-[#0B1536]">
+      <JsonLd data={recruitmentJsonLd} />
+      <JsonLd data={recruitmentFaqJsonLd} />
       <PageLoader title="Dreams Global Recruitment Agency" />
       <DivisionHeader config={RECRUITMENT_CONFIG} />
 
