@@ -92,7 +92,7 @@ const HR_CONFIG: DivisionConfig = {
   slug: '/hr-consultancy',
   isIsoCertified: true,
   sisterName: 'Dreams Global Recruitment Agency',
-  sisterHref: '/recruitment-agency',
+  sisterHref: 'https://dreamsglobalrecruitment.com',
   accentColor: '#243B93',
   accentHover: '#1B2D73',
   badgeBg: 'rgba(36, 59, 147, 0.25)',

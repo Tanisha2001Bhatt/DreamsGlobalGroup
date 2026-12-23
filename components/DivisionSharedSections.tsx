@@ -192,13 +192,13 @@ export function DivisionHeader({ config }: { config: DivisionConfig }) {
               {BRAND.primaryEmail}
             </a>
           </div>
-          <Link
-            href="/"
+          <a
+            href="https://dreamsglobalgroup.com"
             className="inline-flex items-center gap-1 font-semibold text-[#38BDF8] hover:text-white transition-colors whitespace-nowrap shrink-0"
           >
             Dreams Global Group
             <ArrowUpRight className="w-3 h-3" />
-          </Link>
+          </a>
         </div>
       </div>
 
@@ -299,14 +299,14 @@ export function DivisionHeader({ config }: { config: DivisionConfig }) {
                 );
               })}
               <div className="pt-3 mt-2 border-t border-slate-200 flex flex-col sm:flex-row gap-2.5">
-                <Link
-                  href="/"
+                <a
+                  href="https://dreamsglobalgroup.com"
                   onClick={() => setMobileOpen(false)}
                   className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-bold text-[#243B93] bg-slate-100 rounded-lg"
                 >
                   Dreams Global Group
                   <ArrowUpRight className="w-3.5 h-3.5" />
-                </Link>
+                </a>
                 <a
                   href="#contact"
                   onClick={() => setMobileOpen(false)}
@@ -1207,13 +1207,13 @@ export function DivisionContactAndFooter({ config }: { config: DivisionConfig })
                   Group Companies
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <Link
-                    href="/"
+                  <a
+                    href="https://dreamsglobalgroup.com"
                     className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-xs font-medium text-slate-200 hover:text-white transition-colors"
                   >
                     Dreams Global Group
                     <ArrowUpRight className="w-3 h-3 text-[#38BDF8]" />
-                  </Link>
+                  </a>
                   <Link
                     href={config.sisterHref}
                     className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-xs font-medium text-slate-200 hover:text-white transition-colors"
