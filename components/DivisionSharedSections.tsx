@@ -144,21 +144,30 @@ export function DivisionHeader({ config }: { config: DivisionConfig }) {
 
   const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
+    const wasMobileOpen = mobileOpen;
     setMobileOpen(false);
     setActive(href);
-    clickLockUntilRef.current = Date.now() + 700;
+    clickLockUntilRef.current = Date.now() + 900;
 
-    if (href === '#top') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
+    const scrollToTarget = () => {
+      if (href === '#top') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
 
-    const id = href.replace('#', '');
-    const el = document.getElementById(id);
-    if (el) {
-      const headerHeight = 102;
-      const targetY = el.getBoundingClientRect().top + window.scrollY - headerHeight;
-      window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+      const id = href.replace('#', '');
+      const el = document.getElementById(id);
+      if (el) {
+        const headerHeight = 102;
+        const targetY = el.getBoundingClientRect().top + window.scrollY - headerHeight;
+        window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+      }
+    };
+
+    if (wasMobileOpen) {
+      window.setTimeout(scrollToTarget, 220);
+    } else {
+      scrollToTarget();
     }
   };
 
@@ -251,6 +260,7 @@ export function DivisionHeader({ config }: { config: DivisionConfig }) {
           <div className="hidden lg:flex items-center shrink-0">
             <a
               href="#contact"
+              onClick={(e) => handleNav(e, '#contact')}
               className="inline-flex items-center gap-1.5 px-3 xl:px-4 py-2 text-[11px] xl:text-xs font-bold text-white rounded-lg shadow-sm transition-colors whitespace-nowrap"
               style={{ backgroundColor: config.accentColor }}
             >
@@ -309,7 +319,7 @@ export function DivisionHeader({ config }: { config: DivisionConfig }) {
                 </a>
                 <a
                   href="#contact"
-                  onClick={() => setMobileOpen(false)}
+                  onClick={(e) => handleNav(e, '#contact')}
                   className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-bold text-white rounded-lg"
                   style={{ backgroundColor: config.accentColor }}
                 >
