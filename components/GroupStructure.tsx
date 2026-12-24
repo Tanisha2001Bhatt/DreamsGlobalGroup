@@ -130,13 +130,13 @@ export default function GroupStructure() {
               </ul>
             </div>
 
-            <Link
-              href="/recruitment-agency"
+            <a
+              href="https://dreamsglobalrecruitment.com"
               className="inline-flex items-center justify-center gap-2 w-full py-3 px-5 bg-[#C62828] text-white font-montserrat font-bold text-xs sm:text-sm rounded-lg hover:bg-[#a91f1f] transition-colors"
             >
               Visit Recruitment Agency
               <ArrowRight size={15} />
-            </Link>
+            </a>
           </motion.div>
         </div>
 

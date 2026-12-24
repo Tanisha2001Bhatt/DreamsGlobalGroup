@@ -102,13 +102,13 @@ export default function Footer() {
                   Dreams Global HR Consultancy
                   <ArrowUpRight className="w-3 h-3 text-[#38BDF8]" />
                 </Link>
-                <Link
-                  href="/recruitment-agency"
+                <a
+                  href="https://dreamsglobalrecruitment.com"
                   className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#C62828]/25 hover:bg-[#C62828]/45 border border-[#C62828]/45 text-xs font-montserrat font-medium text-white transition-colors"
                 >
                   Dreams Global Recruitment Agency
                   <ArrowUpRight className="w-3 h-3 text-[#38BDF8]" />
-                </Link>
+                </a>
               </div>
             </div>
           </div>
