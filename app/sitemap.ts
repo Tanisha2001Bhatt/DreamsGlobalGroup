@@ -1,43 +1,35 @@
 import type { MetadataRoute } from 'next';
+import { headers } from 'next/headers';
 
-const BASE_URL = 'https://dreamsglobalgroup.com';
+export const dynamic = 'force-dynamic';
+
+function getDomainBaseUrl(): string {
+  const host = (headers().get('host') || '').split(':')[0].toLowerCase();
+  if (host === 'dreamsglobalhr.com' || host === 'www.dreamsglobalhr.com') {
+    return 'https://dreamsglobalhr.com';
+  }
+  if (
+    host === 'dreamsglobalrecruitment.com' ||
+    host === 'www.dreamsglobalrecruitment.com'
+  ) {
+    return 'https://dreamsglobalrecruitment.com';
+  }
+  return 'https://dreamsglobalgroup.com';
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const baseUrl = getDomainBaseUrl();
   const now = new Date();
 
   return [
     {
-      url: `${BASE_URL}/`,
+      url: `${baseUrl}/`,
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 1.0,
     },
     {
-      url: `${BASE_URL}/hr-consultancy`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/recruitment-agency`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/privacy-policy`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.4,
-    },
-    {
-      url: `${BASE_URL}/hr-consultancy/privacy-policy`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.4,
-    },
-    {
-      url: `${BASE_URL}/recruitment-agency/privacy-policy`,
+      url: `${baseUrl}/privacy-policy`,
       lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.4,
